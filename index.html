@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>أسامة بن عمرو السَّروجي — مطوّر ويب وجوال</title>
+    <meta
+      name="description"
+      content="مطوّر ويب وجوال في المدينة المنورة. أبني تطبيقات بواجهات عربية سليمة الاتجاه، وخوادم NestJS، وتطبيقات جوال بـCapacitor، وأتمتة تُنجز العمل المتكرّر."
+    />
+    <meta name="theme-color" content="#06140f" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://osama-alsarouji.example/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_SA" />
+    <meta property="og:title" content="أسامة بن عمرو السَّروجي — مطوّر ويب وجوال" />
+    <meta
+      property="og:description"
+      content="أُسلِّمك منتجًا يعمل، لا نموذجًا يحتاج مطوّرًا آخر ليُكمله."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="assets/img/seal.svg" type="image/svg+xml" />
+
+    <!-- الخطوط مستضافة ذاتيًا: لا طلب لطرف ثالث، ولا حزم، ولا خطوة بناء. -->
+    <link rel="preload" href="assets/fonts/reem-kufi-700-arabic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/fonts.css" />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/sections.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "أسامة بن عمرو السَّروجي",
+        "alternateName": "Osama Alsarouji",
+        "jobTitle": "Full-Stack Developer",
+        "description": "أُسلِّمك منتجًا يعمل، لا نموذجًا يحتاج مطوّرًا آخر ليُكمله.",
+        "email": "mailto:ososamr14@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "المدينة المنورة",
+          "addressCountry": "SA"
+        },
+        "knowsAbout": [
+          "React", "Next.js", "TypeScript", "NestJS", "Prisma",
+          "PostgreSQL", "Capacitor", "Telegram Bots"
+        ]
+      }
+    </script>
+  </head>
+
+  <body>
+    <!-- علم توفّر جافاسكربت — يُنفَّذ قبل رسم المحتوى فلا يظهر وميض.
+         الحالة المخفيّة للكشف عند التمرير مشروطة به، فالنسخة بلا
+         جافاسكربت تظهر كاملة ولا يخسر الزاحف شيئًا. -->
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+
+    <a class="skip-link" href="#main">تخطّي إلى المحتوى</a>
+
+    <!-- ===================== الطبقات الزخرفية ===================== -->
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient__pattern"></div>
+      <div class="ambient__glow ambient__glow--gold"></div>
+      <div class="ambient__glow ambient__glow--jade"></div>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- ===================== شريط التنقّل ===================== -->
+    <header class="nav" id="nav">
+      <nav class="container nav__inner" aria-label="التنقّل الرئيسي">
+        <a class="seal" href="#hero">
+          <svg class="seal__mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect x="9" y="9" width="30" height="30" stroke="currentColor" stroke-width="1.4" />
+            <rect
+              x="9"
+              y="9"
+              width="30"
+              height="30"
+              stroke="currentColor"
+              stroke-width="1.4"
+              transform="rotate(45 24 24)"
+            />
+            <circle cx="24" cy="24" r="11" stroke="currentColor" stroke-width="1" opacity="0.5" />
+            <text
+              x="24"
+              y="24"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-family="Reem Kufi, sans-serif"
+              font-size="17"
+              font-weight="700"
+              fill="currentColor"
+            >
+              أ
+            </text>
+          </svg>
+          <span class="seal__name">أسامة السَّروجي</span>
+        </a>
+
+        <ul class="nav__links">
+          <li><a class="nav__link" href="#work">الأعمال</a></li>
+          <li><a class="nav__link" href="#skills">المهارات</a></li>
+          <li><a class="nav__link" href="#about">المنهج</a></li>
+        </ul>
+
+        <span class="nav__spacer"></span>
+
+        <a class="btn btn--primary btn--sm" href="#contact">تواصل</a>
+
+        <button
+          class="nav__toggle"
+          type="button"
+          id="navToggle"
+          aria-expanded="false"
+          aria-controls="navMenu"
+          aria-label="فتح قائمة التنقّل"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" />
+          </svg>
+        </button>
+      </nav>
+
+      <div class="nav__menu" id="navMenu" hidden>
+        <ul class="container">
+          <li><a href="#work">الأعمال</a></li>
+          <li><a href="#skills">المهارات</a></li>
+          <li><a href="#about">المنهج</a></li>
+          <li><a href="#contact">تواصل</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ===================== البطل ===================== -->
+      <section class="hero container" id="hero" aria-labelledby="heroName">
+        <div class="hero__inner">
+          <p class="hero__badge" data-enter style="--reveal-delay: 0ms">
+            <span class="hero__pulse" aria-hidden="true"></span>
+            متاح لمشروع جديد
+          </p>
+
+          <!-- التشكيل مكتوب في المصدر ولا يُولَّد آليًا.
+               التتابع على مستوى الكلمة لا الحرف — تقسيم الحروف يكسر اتصالها. -->
+          <h1 class="hero__name" id="heroName">
+            <span class="word" style="--i: 0">أسامة</span>
+            <span class="word" style="--i: 1">بن</span>
+            <span class="word" style="--i: 2">عمرو</span>
+            <span class="word" style="--i: 3">السَّروجي</span>
+          </h1>
+
+          <p class="hero__role mono" data-enter style="--reveal-delay: 120ms">
+            <span class="ltr">FULL-STACK DEVELOPER</span>
+          </p>
+
+          <p class="hero__value" data-enter style="--reveal-delay: 200ms">
+            أُسلِّمك منتجًا يعمل، لا نموذجًا يحتاج مطوّرًا آخر ليُكمله.
+          </p>
+
+          <p class="hero__tagline measure" data-enter style="--reveal-delay: 280ms">
+            أبني تطبيقات ويب وجوال من قاعدة البيانات إلى آخر بكسل — بواجهة عربية سليمة
+            الاتجاه، وقيود مفروضة في أعمق طبقة تستطيع فرضها، وأتمتة تُنجز ما يتكرّر.
+          </p>
+
+          <div data-enter style="--reveal-delay: 360ms">
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#contact">
+                ابدأ مشروعك
+                <svg class="btn__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+              <a class="btn btn--ghost" href="#work">اطّلع على دراسات الحالة</a>
+            </div>
+
+            <ul class="hero__proof" style="margin-block-start: var(--space-6)">
+              <li>من قاعدة البيانات إلى الواجهة</li>
+              <li>عربية سليمة الاتجاه</li>
+              <li>أتمتة وبوتات</li>
+              <li>تطبيقات جوال</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hero__scroll" aria-hidden="true">
+          <span>مرّر للأسفل<i></i></span>
+        </div>
+      </section>
+
+      <!-- ===================== الأرقام ===================== -->
+      <section class="section container" id="stats" aria-labelledby="statsHeading">
+        <h2 class="sr-only" id="statsHeading">بالأرقام</h2>
+        <dl class="figures" data-reveal>
+          <div class="figures__cell">
+            <dt class="figures__label">مشاريع منجزة</dt>
+            <dd class="figures__value"><span class="ltr">8+</span></dd>
+            <dd class="figures__note">تطبيقات ويب وجوال ومنصّات متعددة المستأجرين</dd>
+          </div>
+          <div class="figures__cell">
+            <dt class="figures__label">محاور تقنية</dt>
+            <dd class="figures__value"><span class="ltr">4</span></dd>
+            <dd class="figures__note">الواجهة، الخادم، الجوال، الأتمتة</dd>
+          </div>
+          <div class="figures__cell">
+            <dt class="figures__label">سنوات خبرة</dt>
+            <dd class="figures__value"><span class="ltr">3+</span></dd>
+            <dd class="figures__note">من أول سطر إنتاجي إلى اليوم</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- ===================== المهارات ===================== -->
+      <section class="section container" id="skills" aria-labelledby="skillsHeading">
+        <header class="section__head">
+          <span class="section__index mono" aria-hidden="true"><span class="ltr">02</span></span>
+          <h2 id="skillsHeading">المهارات</h2>
+          <p class="section__lead measure">ما أستعمله فعلًا في الإنتاج، لا ما قرأتُ عنه.</p>
+        </header>
+
+        <ul>
+          <li>
+            <div class="skill-row" data-reveal>
+              <h3 class="skill-row__title">الواجهة</h3>
+              <p class="skill-row__summary">
+                واجهات عربية سليمة الاتجاه، مبنية على وحدات تصميم لا على قيم متفرّقة.
+              </p>
+              <ul class="badges skill-row__badges" aria-label="تقنيات الواجهة">
+                <li class="badge">React</li>
+                <li class="badge">Next.js</li>
+                <li class="badge">TypeScript</li>
+                <li class="badge">Tailwind CSS</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div class="skill-row" data-reveal style="--reveal-delay: 80ms">
+              <h3 class="skill-row__title">الخادم</h3>
+              <p class="skill-row__summary">
+                واجهات برمجية مُوثَّقة، ومخطّطات بيانات مُهجَّرة، وصلاحيات على مستوى المستأجر.
+              </p>
+              <ul class="badges skill-row__badges" aria-label="تقنيات الخادم">
+                <li class="badge">NestJS</li>
+                <li class="badge">Node.js</li>
+                <li class="badge">Python</li>
+                <li class="badge">Prisma</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div class="skill-row" data-reveal style="--reveal-delay: 160ms">
+              <h3 class="skill-row__title">الجوال والأتمتة</h3>
+              <p class="skill-row__summary">
+                تغليف الويب تطبيقًا أصليًا، وبوتات تنجز العمل المتكرّر بلا تدخّل.
+              </p>
+              <ul class="badges skill-row__badges" aria-label="تقنيات الجوال والأتمتة">
+                <li class="badge">Capacitor</li>
+                <li class="badge">Telegram Bots</li>
+                <li class="badge">Google Apps Script</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div class="skill-row" data-reveal style="--reveal-delay: 240ms">
+              <h3 class="skill-row__title">البيانات والنشر</h3>
+              <p class="skill-row__summary">
+                قواعد علائقية مُفهرسة، ونشر مستمر ينقل الالتزام إلى الإنتاج بلا خطوة يدوية.
+              </p>
+              <ul class="badges skill-row__badges" aria-label="تقنيات البيانات والنشر">
+                <li class="badge">PostgreSQL</li>
+                <li class="badge">MySQL</li>
+                <li class="badge">Supabase</li>
+                <li class="badge">Vercel</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <div class="divider" style="margin-block-start: var(--space-8)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="5" y="5" width="14" height="14" stroke="currentColor" stroke-width="1.2" />
+            <rect x="5" y="5" width="14" height="14" stroke="currentColor" stroke-width="1.2" transform="rotate(45 12 12)" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- ===================== الأعمال ===================== -->
+      <section class="section container" id="work" aria-labelledby="workHeading">
+        <header class="section__head">
+          <span class="section__index mono" aria-hidden="true"><span class="ltr">03</span></span>
+          <h2 id="workHeading">الأعمال</h2>
+          <p class="section__lead measure">
+            أربع دراسات حالة: القيد الذي واجهته، والقرار المعماري الذي اتّخذته، وأثره.
+          </p>
+        </header>
+
+        <div class="cases">
+          <!-- ١ -->
+          <article class="card card--edge card--lift" data-reveal>
+            <div class="case">
+              <div class="case__plate" style="--plate-tint: rgba(217, 178, 106, 0.2); --plate-ink: #d9b26a">
+                <svg class="case__glyph" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <rect x="8" y="8" width="32" height="32" stroke="currentColor" stroke-width="1.2" />
+                  <rect x="8" y="8" width="32" height="32" stroke="currentColor" stroke-width="1.2" transform="rotate(45 24 24)" />
+                  <rect x="16" y="16" width="16" height="16" stroke="currentColor" stroke-width="1" opacity="0.6" />
+                </svg>
+              </div>
+              <div class="case__body">
+                <span class="case__kicker mono">منصّة متعددة المستأجرين</span>
+                <h3>مكتب المحامي الذكي</h3>
+                <p class="case__summary">
+                  منصّة إدارة مكاتب محاماة: قضايا وجلسات وموكّلون ومستندات، بعزل بيانات كامل
+                  بين المكاتب.
+                </p>
+                <dl class="case__rows">
+                  <div class="case__row">
+                    <dt class="case__label mono">القيد</dt>
+                    <dd class="case__text">
+                      مكاتب متعدّدة تتشارك منصّة واحدة، واستعلام واحد يُنسى فيه شرط المكتب
+                      يكشف قضايا مكتب لمكتب آخر.
+                    </dd>
+                  </div>
+                  <div class="case__row">
+                    <dt class="case__label mono">القرار</dt>
+                    <dd class="case__text">
+                      العزل مفروض على مستوى الاستعلام لا على مستوى الواجهة: كل قراءة مُقيَّدة
+                      بمُعرِّف المكتب قبل أن تصل الطبقة العليا، والصلاحيات مُشتقّة من الدور
+                      داخل المكتب لا من شاشة الإدارة.
+                    </dd>
+                  </div>
+                  <div class="case__row case__row--impact">
+                    <dt class="case__label mono">الأثر</dt>
+                    <dd class="case__text">
+                      تسريب البيانات بين المكاتب يصبح خطأً يجب أن يمرّ عبر أعمق طبقة، لا سهوًا
+                      في مكوّن واجهة. والتقويم الهجري ومدد الاعتراض مواطنان من الدرجة الأولى.
+                    </dd>
+                  </div>
+                </dl>
+                <ul class="badges" aria-label="تقنيات مكتب المحامي الذكي">
+                  <li class="badge">NestJS</li>
+                  <li class="badge">Prisma</li>
+                  <li class="badge">PostgreSQL</li>
+                  <li class="badge">Next.js</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- ٢ -->
+          <article class="card card--edge card--lift" data-reveal>
+            <div class="case case--flip">
+              <div class="case__plate" style="--plate-tint: rgba(62, 140, 114, 0.24); --plate-ink: #6fbfa1">
+                <svg class="case__glyph" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="1.2" />
+                  <rect x="12" y="12" width="24" height="24" stroke="currentColor" stroke-width="1.2" transform="rotate(45 24 24)" />
+                  <path d="M24 8v32M8 24h32" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+                </svg>
+              </div>
+              <div class="case__body">
+                <span class="case__kicker mono">نظام حجوزات وأتمتة</span>
+                <h3>مساعد الحجوزات</h3>
+                <p class="case__summary">
+                  نظام حجز استراحات وشاليهات مع بوت تلجرام يتولّى الحجز والتأكيد والتذكير بلا
+                  تدخّل بشري.
+                </p>
+                <dl class="case__rows">
+                  <div class="case__row">
+                    <dt class="case__label mono">القيد</dt>
+                    <dd class="case__text">
+                      حجزان على نفس المكان في نفس الفترة يُفسدان ثقة المالك والعميل معًا،
+                      والتحقّق في الكود يسقط عند وصول طلبين متزامنين.
+                    </dd>
+                  </div>
+                  <div class="case__row">
+                    <dt class="case__label mono">القرار</dt>
+                    <dd class="case__text">
+                      المنع مفروض بقيد فريد في قاعدة البيانات على ثلاثية (المكان، التاريخ،
+                      الفترة)، لا بفحص قبل الإدخال.
+                    </dd>
+                  </div>
+                  <div class="case__row case__row--impact">
+                    <dt class="case__label mono">الأثر</dt>
+                    <dd class="case__text">
+                      حجزان متعارضان مستحيلان بنيويًا لا مرفوضان برسالة خطأ، فالتزامن لا
+                      يخترقهما. ولوحة الإدارة تبقى للحالات الاستثنائية وحدها.
+                    </dd>
+                  </div>
+                </dl>
+                <ul class="badges" aria-label="تقنيات مساعد الحجوزات">
+                  <li class="badge">NestJS</li>
+                  <li class="badge">Prisma</li>
+                  <li class="badge">PostgreSQL</li>
+                  <li class="badge">Telegram Bot</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- ٣ -->
+          <article class="card card--edge card--lift" data-reveal>
+            <div class="case">
+              <div class="case__plate" style="--plate-tint: rgba(217, 178, 106, 0.14); --plate-ink: #c9b78a">
+                <svg class="case__glyph" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <rect x="12" y="20" width="24" height="18" rx="3" stroke="currentColor" stroke-width="1.3" />
+                  <path d="M17 20v-4a7 7 0 0 1 14 0v4" stroke="currentColor" stroke-width="1.3" />
+                  <rect x="10" y="10" width="28" height="28" stroke="currentColor" stroke-width="0.8" opacity="0.35" transform="rotate(45 24 24)" />
+                </svg>
+              </div>
+              <div class="case__body">
+                <span class="case__kicker mono">مدير أسرار محلي</span>
+                <h3>محفوظاتي</h3>
+                <p class="case__summary">
+                  مدير شهادات وكلمات مرور يعمل محليًا بالكامل: لا خادم، ولا حساب، ولا بيانات
+                  تخرج من الجهاز.
+                </p>
+                <dl class="case__rows">
+                  <div class="case__row">
+                    <dt class="case__label mono">القيد</dt>
+                    <dd class="case__text">
+                      مدير الأسرار يحتاج ثقة مطلقة، وأيّ خادم يعني جهةً يجب أن يُؤتمن عليها
+                      وسطحَ هجوم يجب حمايته إلى الأبد.
+                    </dd>
+                  </div>
+                  <div class="case__row">
+                    <dt class="case__label mono">القرار</dt>
+                    <dd class="case__text">
+                      إلغاء الخادم من المعمارية أصلًا: التخزين مشفَّر على الجهاز، والمفتاح
+                      مُشتقّ من كلمة مرور رئيسية لا تُحفظ في أي مكان.
+                    </dd>
+                  </div>
+                  <div class="case__row case__row--impact">
+                    <dt class="case__label mono">الأثر</dt>
+                    <dd class="case__text">
+                      سطح الهجوم الشبكي معدوم لأنه غير موجود، لا لأنه محميّ. وثمن القرار معلوم
+                      ومُعلَن: الاستعادة مسؤولية المستخدم عبر نسخته الاحتياطية.
+                    </dd>
+                  </div>
+                </dl>
+                <ul class="badges" aria-label="تقنيات محفوظاتي">
+                  <li class="badge">React</li>
+                  <li class="badge">Vite</li>
+                  <li class="badge">Capacitor</li>
+                  <li class="badge">Web Crypto</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- ٤ -->
+          <article class="card card--edge card--lift" data-reveal>
+            <div class="case case--flip">
+              <div class="case__plate" style="--plate-tint: rgba(62, 140, 114, 0.18); --plate-ink: #8fcfb4">
+                <svg class="case__glyph" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <path d="M14 18h20v18a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V18Z" stroke="currentColor" stroke-width="1.3" />
+                  <path d="M19 18c0-4 2-6 5-6s5 2 5 6" stroke="currentColor" stroke-width="1.3" />
+                  <path d="M20 8c0 2-1 3-1 4M24 6c0 2-1 3-1 4M28 8c0 2-1 3-1 4" stroke="currentColor" stroke-width="1" opacity="0.6" />
+                </svg>
+              </div>
+              <div class="case__body">
+                <span class="case__kicker mono">تطبيق عائلي للجوال</span>
+                <h3>وصفتي</h3>
+                <p class="case__summary">
+                  تطبيق وصفات عائلي بأدوار ومراجعة ومزامنة، يعمل دون اتصال ويصدّر الوصفات
+                  كتابًا للطباعة.
+                </p>
+                <dl class="case__rows">
+                  <div class="case__row">
+                    <dt class="case__label mono">القيد</dt>
+                    <dd class="case__text">
+                      الوصفات تُكتب وتُقرأ في المطبخ حيث الشبكة متقطّعة، وصور الأطباق تُثقل
+                      الرفع على اتصال ضعيف.
+                    </dd>
+                  </div>
+                  <div class="case__row">
+                    <dt class="case__label mono">القرار</dt>
+                    <dd class="case__text">
+                      العمل دون اتصال أولًا: الوصفات وصورها تُخزَّن محليًا وتُزامَن حين تعود
+                      الشبكة، والصور تُضغط قبل الرفع لا بعده.
+                    </dd>
+                  </div>
+                  <div class="case__row case__row--impact">
+                    <dt class="case__label mono">الأثر</dt>
+                    <dd class="case__text">
+                      التطبيق يعمل والقِدر على النار بلا شبكة، ومؤقّت الخطوة داخل الوصفة لا في
+                      تطبيق آخر. والأرشيف يُصدَّر كتابًا للطباعة ونسخةً احتياطية كاملة.
+                    </dd>
+                  </div>
+                </dl>
+                <ul class="badges" aria-label="تقنيات وصفتي">
+                  <li class="badge">React</li>
+                  <li class="badge">Vite</li>
+                  <li class="badge">Supabase</li>
+                  <li class="badge">Capacitor</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="measure" style="margin-block-start: var(--space-8); color: var(--text-muted); font-size: var(--type-caption)">
+          المشاريع مملوكة أو شخصية. لا رابط خارجي ولا اسم عميل يُعرَض دون إذن — والدليل هو
+          القرار المعماري نفسه.
+        </p>
+      </section>
+
+      <!-- ===================== المنهج ===================== -->
+      <section class="section container" id="about" aria-labelledby="aboutHeading">
+        <div class="about">
+          <header class="section__head">
+            <span class="section__index mono" aria-hidden="true"><span class="ltr">04</span></span>
+            <h2 id="aboutHeading">كيف أعمل</h2>
+            <p class="section__lead measure">لا سيرة زمنية — طريقة تفكير.</p>
+          </header>
+
+          <div class="about__text">
+            <p data-reveal>
+              أبدأ من القيد لا من الشاشة. قبل أول سطر أسأل: ما الحالة التي ستكسر هذا؟ ثم أدفع
+              المنع إلى أعمق طبقة تستطيع فرضه — قاعدة البيانات قبل الخادم، والخادم قبل الواجهة.
+              حجزان متعارضان يجب أن يكونا مستحيلين بنيويًا، لا مرفوضين برسالة خطأ. هذا ما يجعل
+              النظام يصمد حين يتصرّف المستخدم بما لم يُتوقَّع.
+            </p>
+            <p data-reveal style="--reveal-delay: 90ms">
+              وما يُبنى يجب أن يُقاس. أضع رقمًا قبل أن أضع تأثيرًا: زمن الإطار، حجم الحزمة،
+              درجة الوصول. وإن تعارض تأثير بصري مع ميزانية الإطار، يسقط التأثير — بلا استثناء.
+              الموقع الذي تقرأه الآن مبنيّ على هذه القاعدة نفسها: بلا حزم، وبلا خطوة بناء،
+              وبخطوط مستضافة ذاتيًا لا تتجاوز <span class="ltr">78</span> كيلوبايت.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== التواصل ===================== -->
+      <section class="section container" id="contact" aria-labelledby="contactHeading">
+        <div class="card card--edge contact__card" data-reveal>
+          <div class="contact__text">
+            <h2 id="contactHeading">لنبدأ</h2>
+            <p class="contact__lead measure">
+              أخبرني بالمشكلة التي تحاول حلّها — لا بالتقنية التي تريدها. البقية أتولّاها.
+            </p>
+            <p class="contact__meta">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <span class="sr-only">الموقع: </span>المدينة المنورة، السعودية
+            </p>
+          </div>
+
+          <div class="contact__actions">
+            <div class="contact__action">
+              <a class="btn btn--primary" href="https://wa.me/966542562572" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.19-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23a7.4 7.4 0 0 1-1.37-1.71c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.44.06-.66.31-.23.25-.87.85-.87 2.07 0 1.23.89 2.41 1.01 2.58.13.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.1-.23-.17-.48-.29Z" />
+                </svg>
+                راسلني على واتساب
+              </a>
+              <span class="contact__note">أسرع قناة للوصول المباشر</span>
+            </div>
+
+            <div class="contact__action">
+              <a class="btn btn--ghost" id="mailLink" href="mailto:ososamr14@gmail.com">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+                  <path d="m3 6.5 9 6.5 9-6.5" />
+                </svg>
+                أرسل بريدًا
+              </a>
+              <span class="contact__note">للتفاصيل والملفات والمستندات</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>
+          <span class="ltr" id="year">2026</span> © أسامة بن عمرو السَّروجي — جميع الحقوق محفوظة
+        </p>
+        <p class="footer__built">
+          هذا الموقع مبنيّ بـ<strong>HTML وCSS وJavaScript</strong> خالصة — بلا إطار عمل، وبلا
+          حزم، وبلا خطوة بناء.
+        </p>
+      </div>
+    </footer>
+
+    <script src="assets/js/main.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+# أدوات ولقطات مؤقّتة
+_shots/
+_chrome-profile*/
+.DS_Store
+Thumbs.db

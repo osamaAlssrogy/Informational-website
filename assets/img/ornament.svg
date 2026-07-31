@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <!-- زخرفة هندسية عربية قابلة للتبليط: نجمة ثمانية (خاتم) مكوّنة من
+       مربّعين متراكبين بزاوية ٤٥ درجة، مع نجوم ربعية عند الزوايا يكتمل
+       شكلها عند التكرار. رسم خطّي فقط بشفافية منخفضة جدًا — هوية لا ضجيج. -->
+  <g fill="none" stroke="#d9b26a" stroke-width="1" opacity="0.55">
+    <!-- النجمة المركزية -->
+    <rect x="40" y="40" width="80" height="80" />
+    <rect x="40" y="40" width="80" height="80" transform="rotate(45 80 80)" />
+    <circle cx="80" cy="80" r="17" />
+
+    <!-- نجوم الزوايا: أرباع تكتمل مع البلاطات المجاورة -->
+    <g>
+      <rect x="-40" y="-40" width="80" height="80" />
+      <rect x="-40" y="-40" width="80" height="80" transform="rotate(45 0 0)" />
+    </g>
+    <g transform="translate(160 0)">
+      <rect x="-40" y="-40" width="80" height="80" />
+      <rect x="-40" y="-40" width="80" height="80" transform="rotate(45 0 0)" />
+    </g>
+    <g transform="translate(0 160)">
+      <rect x="-40" y="-40" width="80" height="80" />
+      <rect x="-40" y="-40" width="80" height="80" transform="rotate(45 0 0)" />
+    </g>
+    <g transform="translate(160 160)">
+      <rect x="-40" y="-40" width="80" height="80" />
+      <rect x="-40" y="-40" width="80" height="80" transform="rotate(45 0 0)" />
+    </g>
+  </g>
+</svg>

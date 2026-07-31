@@ -1,0 +1,207 @@
+/* ============================================================
+   base.css — إعادة الضبط، الطباعة، قواعد العربية الإلزامية
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* شريط التنقّل ثابت — يمنع اختفاء العنوان تحته عند القفز لقسم. */
+  scroll-padding-top: var(--space-24);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--ink-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* الطبقات الزخرفية تمتدّ خلف كل شيء؛ التمرير الأفقي ممنوع دائمًا. */
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ---------- قواعد العربية الإلزامية ----------
+   تباعد الأحرف يكسر اتصال الحروف العربية ويحوّل «أسامة» إلى أحرف متفرّقة. */
+[lang='ar'],
+[dir='rtl'] {
+  letter-spacing: 0 !important;
+}
+
+/* الكوفي للعناوين الكبيرة وحدها (الاسم وعناوين الأقسام): أشكاله الهندسية
+   تتقارب وتتزاحم كلما صغُر الحجم. العناوين الأصغر تنتقل إلى خط المتن
+   بوزن ٧٠٠ — وضوح القراءة يسبق التوقيع البصري. */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  line-height: var(--leading-heading);
+  text-wrap: balance;
+  color: var(--text-primary);
+}
+
+h1,
+h2 {
+  font-family: var(--font-kufi);
+}
+
+h3,
+h4 {
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: var(--type-display);
+}
+h2 {
+  font-size: var(--type-h2);
+}
+h3 {
+  font-size: var(--type-h3);
+}
+
+p {
+  max-inline-size: var(--measure);
+}
+
+/* التوكيد يُحمل على الكوفي لا على وزن ثقيل من خط المتن:
+   خط المتن يُحمَّل بوزنَي ٤٠٠ و٥٠٠ فقط، وطلب ٧٠٠ منه يُنتج عريضًا
+   مُصنَّعًا يُفسد شكل الحروف العربية. */
+strong,
+b {
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* ---------- حلقة التركيز: لا تُخفى إطلاقًا ---------- */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+::selection {
+  background-color: var(--gold);
+  color: var(--ink-abyss);
+}
+
+/* ---------- أدوات مشتركة ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.measure {
+  max-inline-size: var(--measure);
+}
+
+/* الأرقام والمصطلحات اللاتينية داخل نص عربي — تمنع انقلاب ترتيبها. */
+.ltr {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--type-micro);
+  letter-spacing: 0.06em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* رابط «تخطّي إلى المحتوى» — أول عنصر قابل للتركيز في الصفحة. */
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--ink-overlay);
+  border: 1px solid var(--stroke-active);
+  color: var(--text-primary);
+  font-size: var(--type-caption);
+  transform: translateY(-250%);
+  transition: transform var(--dur-quick) var(--ease-standard);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ---------- الحركة المخفَّضة ----------
+   يُلغى: الانزياح، الحركة المحيطة، التتابع. يُبقى: تلاشٍ قصير فقط. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 160ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

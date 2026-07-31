@@ -1,0 +1,115 @@
+/* ============================================================
+   tokens.css — المصدر الوحيد للحقيقة البصرية
+   لا تُكتب أي قيمة لون أو مسافة أو مدّة مباشرةً في أي مكان آخر.
+   ============================================================ */
+
+:root {
+  /* ---------- الأسطح: زمرّد عميق يميل للسواد ----------
+     الأسود الخالص يُنتج تباينًا قاسيًا يُتعب العين على الشاشات الحديثة.
+     الزمرّد العميق يمنح نفس الإحساس بالعمق مع بقاء لمعان قابل للتدرّج،
+     والأخضر أريح الألوان نفسيًا وأقلّها إجهادًا للنظر عند الإطالة. */
+  --ink-abyss: #030d0a; /* أعمق نقطة — خلف كل شيء */
+  --ink-base: #06140f; /* الخلفية الأساسية */
+  --ink-raised: #0a1e17; /* البطاقات */
+  --ink-overlay: #0f2a20; /* القوائم والطبقات العلوية */
+  --ink-glass: rgba(217, 178, 106, 0.045); /* زجاج بمسحة ذهبية لا زرقاء */
+
+  /* ---------- الذهب العتيق: لون الملكية ----------
+     ذهب مطفأ لا لامع. اللمعان العالي يُقرأ كإعلان؛ والمطفأ يُقرأ كوقار. */
+  --gold: #d9b26a; /* الإشارة والتفاعل والتمييز */
+  --gold-bright: #ecd9a8; /* ذروة التدرّج فقط */
+  --gold-dim: #a8874a; /* حدود وتفاصيل خافتة */
+
+  /* ---------- الزمرّد: اللون الثانوي ---------- */
+  --jade: #3e8c72;
+  --jade-deep: #1f4d3d;
+
+  /* ---------- النص: ثلاث درجات، لكل منها وظيفة واحدة ---------- */
+  --text-primary: #f3f0e7; /* عاجي دافئ — عناوين ونص أساسي */
+  --text-secondary: #c3d0c6; /* وصف وشروح */
+  --text-muted: #92a89a; /* بيانات وصفية وتذييل */
+
+  /* ---------- الحدود: شعرية دائمًا ---------- */
+  --stroke-hairline: rgba(217, 178, 106, 0.14);
+  --stroke-raised: rgba(217, 178, 106, 0.24);
+  --stroke-active: rgba(217, 178, 106, 0.55);
+
+  /* ---------- الإيقاع المكاني: أساس ٤ بكسل ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* ---------- أنصاف الأقطار ---------- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-full: 999px;
+
+  /* ---------- الحركة: هادئة وفاخرة ----------
+     المدد أطول من المعتاد عمدًا: الفخامة في التأنّي لا في السرعة. */
+  --dur-instant: 90ms;
+  --dur-quick: 190ms;
+  --dur-base: 320ms;
+  --dur-slow: 560ms;
+  --dur-ambient: 22s;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ---------- نسيج الحبيبات ----------
+     مُضمَّن كـdata URI فلا طلب شبكة ولا ملف. المتصفّح يُنقّح البلاطة مرة
+     واحدة ثم يُكرّرها، بخلاف مرشّح SVG حيّ على كامل النافذة. */
+  --grain-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* ---------- الخطوط ---------- */
+  /* الكوفي خط عرض لا خط واجهة: أشكاله الهندسية تتزاحم وتتراكب في الأحجام
+     الصغيرة وعند وجود تشكيل. يُقصر استعماله على العناوين الكبيرة وحدها،
+     ويتولّى Tajawal بوزن ٧٠٠ نصوص الواجهة (الأزرار والروابط والتوكيد). */
+  --font-kufi: 'Reem Kufi', 'Tajawal', system-ui, sans-serif;
+  --font-body: 'Tajawal', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* ---------- السلّم الطباعي: مُسيَّل بـclamp فلا نقاط توقّف للطباعة ---------- */
+  --type-display: clamp(2.5rem, 1.2rem + 6vw, 6rem); /* الاسم */
+  --type-h2: clamp(1.9rem, 1.2rem + 3.4vw, 3.5rem); /* عناوين الأقسام */
+  --type-h3: clamp(1.3rem, 1.08rem + 1.1vw, 1.75rem);
+  --type-lead: clamp(1.2rem, 1.02rem + 0.8vw, 1.55rem); /* رسالة القيمة */
+  --type-body-lg: 1.1875rem;
+  --type-body: 1.0625rem;
+  --type-caption: 0.9375rem;
+  --type-micro: 0.8125rem;
+
+  /* ارتفاع السطر: العربية تحتاج فسحة رأسية أكبر.
+     والكوفي أطول قامةً فارتفاع سطر عناوينه أضيق وإلا تفكّك العنوان. */
+  --leading-body: 1.9;
+  --leading-heading: 1.3;
+
+  /* ---------- إيقاع التخطيط ---------- */
+  --container: 1240px;
+  --measure: 66ch;
+  --gutter: var(--space-6);
+  --section-gap: var(--space-24);
+  --card-pad: var(--space-6);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: var(--space-16);
+    --section-gap: var(--space-32);
+    --card-pad: var(--space-8);
+  }
+}

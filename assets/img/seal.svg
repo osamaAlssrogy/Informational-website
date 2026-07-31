@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <!-- ختم الهوية: نجمة ثمانية تحتضن حرف «أ» — شعار الموقع وأيقونة التبويب. -->
+  <rect width="48" height="48" fill="#06140f" rx="10" />
+  <g fill="none" stroke="#d9b26a" stroke-width="1.4">
+    <rect x="11" y="11" width="26" height="26" />
+    <rect x="11" y="11" width="26" height="26" transform="rotate(45 24 24)" />
+  </g>
+  <circle cx="24" cy="24" r="9.5" fill="none" stroke="#d9b26a" stroke-width="0.9" opacity="0.5" />
+  <text
+    x="24"
+    y="25"
+    text-anchor="middle"
+    dominant-baseline="central"
+    font-family="Segoe UI, Tahoma, sans-serif"
+    font-size="16"
+    font-weight="700"
+    fill="#d9b26a"
+  >أ</text>
+</svg>

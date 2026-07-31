@@ -1,0 +1,506 @@
+/* ============================================================
+   sections.css — تخطيط الأقسام
+   ============================================================ */
+
+main {
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================================
+   قسم البطل
+   ============================================================ */
+
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  /* الحشوة العليا تُوازن ارتفاع شريط التنقّل الثابت (٧٢ بكسل) فقط؛
+     ما زاد عنها كان يدفع المحتوى إلى أسفل الشاشة ويترك فراغًا أعلاها. */
+  padding-block: var(--space-24) var(--space-16);
+}
+
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  align-self: flex-start;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--stroke-hairline);
+  background-color: var(--ink-glass);
+  color: var(--text-secondary);
+  font-size: var(--type-caption);
+}
+
+.hero__pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--gold);
+  box-shadow: 0 0 0 0 rgba(217, 178, 106, 0.6);
+  animation: pulse 3.2s var(--ease-standard) infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 178, 106, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(217, 178, 106, 0);
+  }
+}
+
+/* تدرّج ذهبي رقيق على الاسم — لمعة معدن لا لون صارخ.
+   التدرّج على الكلمة لا على العنوان: كل كلمة تحمل حركة دخول بـtransform
+   فتُرسم في طبقة تركيب مستقلة، وطبقة الابن لا تُظهر خلفية الأب المقصوصة
+   على النص — فيختفي الاسم تمامًا. التدرّج رأسي فيبقى متطابقًا عبر الكلمات. */
+.hero__name .word {
+  background-image: linear-gradient(180deg, var(--text-primary) 42%, var(--gold-bright) 118%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__role {
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+/* رسالة القيمة — أبرز نص بعد الاسم، فهي جواب سؤال الزائر الأول. */
+.hero__value {
+  max-inline-size: 36ch;
+  /* رسالة القيمة نص لا عنوان: Tajawal ٧٠٠ يقرؤها بلا تزاحم. */
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--type-lead);
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.hero__tagline {
+  color: var(--text-secondary);
+  font-size: var(--type-body-lg);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+  margin-block-start: var(--space-2);
+}
+
+.hero__proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+}
+
+.hero__proof li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.hero__proof li + li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background-color: var(--gold-dim);
+}
+
+.hero__scroll {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: var(--space-8);
+  display: none;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: var(--type-micro);
+}
+
+.hero__scroll span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hero__scroll i {
+  display: block;
+  width: 1px;
+  height: 34px;
+  background-image: linear-gradient(to bottom, var(--gold-dim), transparent);
+}
+
+@media (min-width: 640px) {
+  .hero__scroll {
+    display: flex;
+  }
+}
+
+/* ============================================================
+   شريط الأرقام — لا بطاقات متكرّرة
+   ============================================================ */
+
+.figures {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  border: 1px solid var(--stroke-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--stroke-hairline);
+  overflow: hidden;
+}
+
+.figures__cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--card-pad);
+  background-color: var(--ink-base);
+}
+
+.figures__value {
+  order: 1;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--type-h2);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  background-image: linear-gradient(180deg, var(--gold-bright), var(--gold-dim));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.figures__label {
+  order: 2;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--type-h3);
+  color: var(--text-primary);
+}
+
+.figures__note {
+  order: 3;
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+}
+
+@media (min-width: 640px) {
+  .figures {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ============================================================
+   المهارات — صفوف تحريرية بفواصل شعرية
+   ============================================================ */
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  padding-block: var(--space-8);
+  border-block-start: 1px solid var(--stroke-hairline);
+}
+
+.skill-row__title {
+  color: var(--text-primary);
+}
+
+.skill-row__summary {
+  color: var(--text-secondary);
+}
+
+@media (min-width: 1024px) {
+  .skill-row {
+    grid-template-columns: 3fr 5fr 4fr;
+    gap: var(--space-8);
+    padding-block: var(--space-12);
+    align-items: start;
+  }
+
+  .skill-row__badges {
+    justify-content: flex-end;
+  }
+}
+
+/* ============================================================
+   الأعمال — دراسات حالة
+   ============================================================ */
+
+.cases {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.case {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+/* اللوحة الزخرفية: تحلّ محلّ لقطة الشاشة وتُبنى من نفس نجمة الهوية،
+   بدرجة لونية مختلفة لكل مشروع فلا تتشابه البطاقات. */
+.case__plate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  padding: var(--space-8);
+  background:
+    radial-gradient(circle at 50% 40%, var(--plate-tint, rgba(217, 178, 106, 0.16)), transparent 68%),
+    var(--ink-abyss);
+  border-block-end: 1px solid var(--stroke-hairline);
+  overflow: hidden;
+}
+
+.case__plate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../img/ornament.svg');
+  background-size: 180px 180px;
+  opacity: 0.09;
+}
+
+.case__glyph {
+  position: relative;
+  width: clamp(88px, 16vw, 132px);
+  height: clamp(88px, 16vw, 132px);
+  color: var(--plate-ink, var(--gold));
+  opacity: 0.9;
+  transition: transform var(--dur-slow) var(--ease-entrance);
+}
+
+.card--lift:hover .case__glyph {
+  transform: rotate(45deg) scale(1.04);
+}
+
+.case__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5, 20px);
+  padding: var(--card-pad);
+}
+
+.case__kicker {
+  color: var(--gold);
+}
+
+.case__summary {
+  color: var(--text-secondary);
+}
+
+.case__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.case__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  border-inline-start: 2px solid var(--stroke-hairline);
+  padding-inline-start: var(--space-4);
+}
+
+.case__row--impact {
+  border-inline-start-color: var(--gold);
+}
+
+.case__label {
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.case__text {
+  color: var(--text-secondary);
+  font-size: var(--type-caption);
+}
+
+.case__row--impact .case__text {
+  color: var(--text-primary);
+}
+
+@media (min-width: 1024px) {
+  .case {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .case__plate {
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--stroke-hairline);
+  }
+
+  /* اللوحة تتبادل الجهة بين بطاقة وأخرى فلا يُقرأ القسم كقائمة رتيبة. */
+  .case--flip .case__plate {
+    order: 2;
+    border-inline-end: 0;
+    border-inline-start: 1px solid var(--stroke-hairline);
+  }
+
+  .case--flip .case__body {
+    order: 1;
+  }
+
+  .case__body {
+    padding: var(--space-8);
+  }
+}
+
+/* ============================================================
+   المنهج
+   ============================================================ */
+
+.about {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.about__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.about__text p {
+  color: var(--text-secondary);
+  font-size: var(--type-body-lg);
+}
+
+/* ============================================================
+   التواصل
+   ============================================================ */
+
+.contact__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--card-pad);
+}
+
+.contact__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.contact__lead {
+  color: var(--text-secondary);
+  font-size: var(--type-body-lg);
+}
+
+.contact__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+}
+
+.contact__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  flex: none;
+}
+
+.contact__action {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.contact__note {
+  padding-inline-start: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--type-micro);
+}
+
+@media (min-width: 1024px) {
+  .contact__card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-16);
+    padding: var(--space-16);
+  }
+}
+
+/* ============================================================
+   التذييل
+   ============================================================ */
+
+.footer {
+  position: relative;
+  z-index: 2;
+  border-block-start: 1px solid var(--stroke-hairline);
+  padding-block: var(--space-12);
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+}
+
+.footer__built strong {
+  color: var(--text-secondary);
+}
+
+@media (min-width: 640px) {
+  .footer__inner {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+/* ============================================================
+   صفحة ٤٠٤
+   ============================================================ */
+
+.notfound {
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: var(--space-24);
+}
+
+.notfound__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+.notfound__code {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--type-display);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  background-image: linear-gradient(180deg, var(--gold-bright), var(--gold-dim));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
