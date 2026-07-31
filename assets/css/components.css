@@ -1328,3 +1328,79 @@
   color: var(--text-secondary);
   font-size: var(--type-body);
 }
+
+/* ============================================================
+   ٢٣) الشهادات — اعتماد موثّق لا رأي عميل
+   ============================================================ */
+
+.certs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.cert {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--stroke-hairline);
+  background-color: rgba(217, 178, 106, 0.03);
+  overflow: hidden;
+  transition:
+    transform var(--dur-base) var(--ease-exit),
+    border-color var(--dur-base) var(--ease-exit);
+}
+
+.cert:hover {
+  transform: translateY(-4px);
+  border-color: var(--stroke-raised);
+  transition-timing-function: var(--ease-entrance);
+}
+
+.cert__shot {
+  display: block;
+  width: 100%;
+  /* نسبة موحّدة رغم اختلاف أبعاد الشهادات الأصلية: بلا توحيدها تتفاوت
+     ارتفاعات البطاقات في الصف الواحد. */
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  border-block-end: 1px solid var(--stroke-hairline);
+  /* الشهادات بخلفيات فاتحة: تهدئتها قليلًا يمنعها من خطف الانتباه
+     من المحتوى، وتعود كاملة عند التمرير. */
+  filter: saturate(0.9) brightness(0.94);
+  transition: filter var(--dur-base) var(--ease-standard);
+}
+
+.cert:hover .cert__shot {
+  filter: none;
+}
+
+.cert__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--card-pad);
+}
+
+.cert__issuer {
+  color: var(--gold);
+}
+
+.cert__title {
+  font-size: var(--type-body-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.cert__note {
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+}
+
+@media (min-width: 768px) {
+  .certs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
