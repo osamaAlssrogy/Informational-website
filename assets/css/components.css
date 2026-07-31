@@ -382,16 +382,14 @@
 
 .card {
   position: relative;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   background:
     linear-gradient(155deg, rgba(217, 178, 106, 0.06) 0%, rgba(217, 178, 106, 0.015) 100%),
     var(--ink-raised);
   border: 1px solid var(--stroke-hairline);
   backdrop-filter: blur(14px) saturate(130%);
   -webkit-backdrop-filter: blur(14px) saturate(130%);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
-    0 26px 52px -30px rgba(0, 0, 0, 0.8);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
 }
 
@@ -442,11 +440,9 @@
 
 .card--lift:hover,
 .card--lift:focus-within {
-  transform: translateY(-6px);
+  transform: translateY(var(--lift-card));
   border-color: var(--stroke-raised);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
-    0 34px 60px -30px rgba(0, 0, 0, 0.9);
+  box-shadow: var(--shadow-lift);
   transition-timing-function: var(--ease-entrance);
 }
 
@@ -672,7 +668,7 @@
   position: relative;
   width: min(460px, 100%);
   padding: var(--space-8);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   border: 1px solid var(--stroke-raised);
   background-color: var(--ink-overlay);
   box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
@@ -728,7 +724,7 @@
   gap: var(--space-4);
   min-height: 60px;
   padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-tile);
   border: 1px solid var(--stroke-hairline);
   background-color: rgba(217, 178, 106, 0.04);
   transition:
@@ -881,19 +877,22 @@
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--card-pad);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-tile);
   border: 1px solid var(--stroke-hairline);
   background:
     linear-gradient(160deg, rgba(217, 178, 106, 0.05), rgba(217, 178, 106, 0.012)),
     var(--ink-raised);
+  box-shadow: var(--shadow-tile);
   transition:
     transform var(--dur-base) var(--ease-exit),
-    border-color var(--dur-base) var(--ease-exit);
+    border-color var(--dur-base) var(--ease-exit),
+    box-shadow var(--dur-base) var(--ease-exit);
 }
 
 .service:hover {
-  transform: translateY(-4px);
+  transform: translateY(var(--lift-tile));
   border-color: var(--stroke-raised);
+  box-shadow: var(--shadow-lift);
   transition-timing-function: var(--ease-entrance);
 }
 
@@ -947,10 +946,20 @@
   gap: var(--space-2);
   padding: var(--card-pad);
   padding-block-start: var(--space-12);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-tile);
   border: 1px solid var(--stroke-hairline);
   background-color: rgba(217, 178, 106, 0.025);
+  box-shadow: var(--shadow-tile);
   counter-increment: step;
+  transition:
+    transform var(--dur-base) var(--ease-exit),
+    border-color var(--dur-base) var(--ease-exit);
+}
+
+.step:hover {
+  transform: translateY(var(--lift-tile));
+  border-color: var(--stroke-raised);
+  transition-timing-function: var(--ease-entrance);
 }
 
 /* الرقم يُولَّد من العدّاد لا يُكتب في الوسم: لو أُعيد ترتيب الخطوات
@@ -984,7 +993,9 @@
   }
 }
 
-@media (min-width: 1024px) {
+/* خمس خطوات في صفّ واحد تحتاج ١٢٠٠ بكسل على الأقل؛ دونها تصير
+   الأعمدة أضيق من ١٨٠ بكسل ويلتفّ عنوان كل خطوة. */
+@media (min-width: 1200px) {
   .steps {
     grid-template-columns: repeat(5, 1fr);
   }
@@ -1084,13 +1095,25 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-4);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-tile);
   border: 1px solid var(--stroke-hairline);
   background-color: rgba(217, 178, 106, 0.03);
+  box-shadow: var(--shadow-tile);
+  transition:
+    transform var(--dur-base) var(--ease-exit),
+    border-color var(--dur-base) var(--ease-exit);
+}
+
+.quickvalue li:hover {
+  transform: translateY(var(--lift-tile));
+  border-color: var(--stroke-raised);
+  transition-timing-function: var(--ease-entrance);
 }
 
 .quickvalue svg {
   flex: none;
+  width: var(--icon-tile);
+  height: var(--icon-tile);
   color: var(--gold);
 }
 
@@ -1189,7 +1212,7 @@
   position: relative;
   width: min(232px, 62%);
   padding: 8px;
-  border-radius: 30px;
+  border-radius: calc(var(--radius-card) + 8px);
   background: linear-gradient(160deg, rgba(217, 178, 106, 0.5), rgba(217, 178, 106, 0.14) 42%, rgba(217, 178, 106, 0.28));
   box-shadow:
     0 26px 50px -22px rgba(0, 0, 0, 0.9),
@@ -1200,7 +1223,7 @@
   position: relative;
   /* النسبة مطابقة لأبعاد اللقطات (٥٤٠×١٠٩٠) فلا تحدث إزاحة تخطيط. */
   aspect-ratio: 540 / 1090;
-  border-radius: 23px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   background-color: var(--ink-abyss);
 }
@@ -1342,18 +1365,23 @@
 .cert {
   display: flex;
   flex-direction: column;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-tile);
   border: 1px solid var(--stroke-hairline);
-  background-color: rgba(217, 178, 106, 0.03);
+  background:
+    linear-gradient(160deg, rgba(217, 178, 106, 0.05), rgba(217, 178, 106, 0.012)),
+    var(--ink-raised);
+  box-shadow: var(--shadow-tile);
   overflow: hidden;
   transition:
     transform var(--dur-base) var(--ease-exit),
-    border-color var(--dur-base) var(--ease-exit);
+    border-color var(--dur-base) var(--ease-exit),
+    box-shadow var(--dur-base) var(--ease-exit);
 }
 
 .cert:hover {
-  transform: translateY(-4px);
+  transform: translateY(var(--lift-tile));
   border-color: var(--stroke-raised);
+  box-shadow: var(--shadow-lift);
   transition-timing-function: var(--ease-entrance);
 }
 
@@ -1401,8 +1429,159 @@
   font-size: var(--type-caption);
 }
 
-@media (min-width: 768px) {
+/* الشهادة صورة بتفاصيل دقيقة: ثلاثة أعمدة على ٧٦٨ بكسل تعني ٢٣٠ بكسل
+   لكل شهادة، وهو أضيق من أن يُقرأ اسم الجهة المُصدِرة. */
+@media (min-width: 640px) {
+  .certs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
   .certs {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ============================================================
+   ٢٤) طبقة الصقل النهائي
+   توحيد ما بقي متفرّقًا بعد اكتمال المزايا: مقاسات الأيقونات،
+   وقراءة الأسئلة، واستجابة شريط الأرقام، والشاشات فائقة العرض.
+   ============================================================ */
+
+/* --- الأيقونات: مقاسان لا خمسة --- */
+.service__icon svg,
+.channel__icon svg {
+  width: var(--icon-tile);
+  height: var(--icon-tile);
+}
+
+.contact__meta svg,
+.hero__proof svg {
+  width: var(--icon-inline);
+  height: var(--icon-inline);
+}
+
+/* شعاع زر القائمة يطابق بقية البَلاطات */
+.nav__toggle {
+  border-radius: var(--radius-tile);
+}
+
+/* --- ملخّص «من أنا» داخل بطاقة التواصل ---
+   بقي منه سطران فقط بعد حذف القسم الفلسفي في آخر الصفحة. */
+.contact__about {
+  padding-inline-start: var(--space-4);
+  border-inline-start: 2px solid var(--stroke-raised);
+  color: var(--text-secondary);
+  font-size: var(--type-caption);
+}
+
+/* ============================================================
+   الأسئلة الشائعة — قراءة بلا جهد
+   ============================================================ */
+
+.faq__item {
+  /* تنفّس أوسع بين الأسئلة: كانت متلاصقة فبدت قائمةً لا حوارًا. */
+  padding-block: var(--space-2);
+}
+
+.faq__q {
+  padding-block: var(--space-6);
+  line-height: 1.6;
+}
+
+.faq__q:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.faq__a {
+  /* النص كان بلون ثانوي على خلفية داكنة داخل فقرة طويلة.
+     اللون الأساسي هنا يرفع التباين إلى ١٦٫٥:١ ويجعل الإجابة تُقرأ بلا جهد. */
+  color: var(--text-primary);
+  line-height: 2;
+  max-inline-size: var(--measure-wide);
+  padding-block-end: var(--space-8);
+}
+
+/* فتح ناعم: الإجابة تنزلق وتتلاشى داخل مكانها بدل أن تقفز. */
+.faq__item[open] .faq__a {
+  animation: faq-open var(--dur-base) var(--ease-entrance) both;
+}
+
+@keyframes faq-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* حيث يدعم المتصفّح تحريك الارتفاع التلقائي، يصبح الطيّ نفسه ناعمًا. */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq__item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size var(--dur-base) var(--ease-standard),
+      content-visibility var(--dur-base) allow-discrete;
+  }
+
+  .faq__item[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* ============================================================
+   شريط الأرقام — لا ازدحام على اللوحي
+   ============================================================ */
+
+.figures__cell {
+  /* حشوة أسخى وارتفاع أدنى موحّد: الخلايا الثلاث تتساوى مهما اختلف نصّها. */
+  min-height: 172px;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-8) var(--space-6);
+}
+
+.figures__label {
+  /* مقاس مُسيَّل: العنوان الطويل كان يلتفّ إلى ثلاثة أسطر على اللوحي
+     بينما يبقى القصير سطرًا واحدًا، فتتفاوت الخلايا بصريًا. */
+  font-size: clamp(1.05rem, 0.86rem + 0.5vw, 1.4rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.figures__note {
+  text-wrap: pretty;
+}
+
+/* ============================================================
+   الشاشات فائقة العرض — تنفّس بدل تمدّد
+   ============================================================ */
+
+@media (min-width: 1600px) {
+  :root {
+    --container: 1360px;
+    --section-gap: 148px;
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --container: 1440px;
+  }
+
+  /* الطبقة الزخرفية تُخفَّف على الشاشات العملاقة لئلا تتضخّم حبيباتها. */
+  .ambient__pattern {
+    background-size: 240px 240px;
   }
 }
