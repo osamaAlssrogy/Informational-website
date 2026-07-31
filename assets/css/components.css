@@ -1179,3 +1179,152 @@
     display: grid;
   }
 }
+
+/* ============================================================
+   ٢١) إطار الجهاز وعرض اللقطات
+   لقطة داخل إطار جهاز تُقرأ كمنتج يعمل؛ واللقطة العارية تُقرأ كصورة.
+   ============================================================ */
+
+.device {
+  position: relative;
+  width: min(232px, 62%);
+  padding: 8px;
+  border-radius: 30px;
+  background: linear-gradient(160deg, rgba(217, 178, 106, 0.5), rgba(217, 178, 106, 0.14) 42%, rgba(217, 178, 106, 0.28));
+  box-shadow:
+    0 26px 50px -22px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+}
+
+.device__screen {
+  position: relative;
+  /* النسبة مطابقة لأبعاد اللقطات (٥٤٠×١٠٩٠) فلا تحدث إزاحة تخطيط. */
+  aspect-ratio: 540 / 1090;
+  border-radius: 23px;
+  overflow: hidden;
+  background-color: var(--ink-abyss);
+}
+
+/* حزّ السمّاعة: تفصيل صغير يجعل الإطار يُقرأ هاتفًا فورًا. */
+.device::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 15px;
+  inset-inline-start: 50%;
+  transform: translateX(50%);
+  width: 52px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background-color: rgba(0, 0, 0, 0.55);
+  z-index: 2;
+}
+
+.device__slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-standard);
+}
+
+/* الشريحة الأولى ظاهرة افتراضيًا: بلا جافاسكربت يبقى المشهد مكتملًا. */
+.device__slide:first-child,
+.device__slide[data-active] {
+  opacity: 1;
+}
+
+/* مؤشّرات صغيرة تُظهر أن هناك أكثر من شاشة */
+.device__dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-block-start: var(--space-3);
+}
+
+.device__dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background-color: var(--stroke-raised);
+  transition: background-color var(--dur-base) var(--ease-standard);
+}
+
+.device__dots span[data-active] {
+  background-color: var(--gold);
+}
+
+/* لوحة تحمل جهازًا: ارتفاع أكبر وتوسيط رأسي */
+.case__plate--device {
+  min-height: 340px;
+  padding-block: var(--space-8);
+}
+
+/* ============================================================
+   ٢٢) الأسئلة الشائعة
+   <details> أصلية: تعمل بلا جافاسكربت، ومتاحة للوحة المفاتيح
+   وقارئ الشاشة بلا أي سمة ARIA مضافة.
+   ============================================================ */
+
+.faq {
+  display: flex;
+  flex-direction: column;
+  border-block-start: 1px solid var(--stroke-hairline);
+}
+
+.faq__item {
+  border-block-end: 1px solid var(--stroke-hairline);
+}
+
+.faq__q {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-5, 20px);
+  font-weight: 700;
+  font-size: var(--type-body-lg);
+  color: var(--text-primary);
+  cursor: pointer;
+  list-style: none;
+  transition: color var(--dur-quick) var(--ease-standard);
+}
+
+.faq__q::-webkit-details-marker {
+  display: none;
+}
+
+/* علامة زائد تتحوّل إلى ناقص عند الفتح — مبنية من عنصرين لا من أيقونتين. */
+.faq__q::before {
+  content: '';
+  flex: none;
+  width: 12px;
+  height: 2px;
+  background-color: var(--gold);
+}
+
+.faq__q::after {
+  content: '';
+  flex: none;
+  width: 2px;
+  height: 12px;
+  margin-inline-start: -14px;
+  background-color: var(--gold);
+  transition: transform var(--dur-base) var(--ease-standard);
+}
+
+.faq__item[open] .faq__q::after {
+  transform: scaleY(0);
+}
+
+.faq__q:hover {
+  color: var(--gold);
+}
+
+.faq__a {
+  padding-block-end: var(--space-6);
+  padding-inline-start: var(--space-6);
+  color: var(--text-secondary);
+  font-size: var(--type-body);
+}

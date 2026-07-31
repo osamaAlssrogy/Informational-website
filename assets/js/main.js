@@ -309,8 +309,65 @@
     if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(header);
   }
 
+  /* ---------- 11) عرض لقطات المشروع ----------
+     تبديل بالتلاشي بين شاشات التطبيق. الشريحة الأولى ظاهرة من CSS،
+     فبلا جافاسكربت تبقى لقطة واحدة صحيحة لا إطار فارغ.
+     يتوقّف حين تخرج البطاقة من الشاشة: لا داعي لمؤقّت يعمل على شيء لا يُرى. */
+  function initSlideshows() {
+    var shows = document.querySelectorAll('[data-slideshow]');
+    if (!shows.length || reduced.matches) return;
+
+    for (var i = 0; i < shows.length; i++) setup(shows[i]);
+
+    function setup(root) {
+      var slides = root.querySelectorAll('.device__slide');
+      var dots = root.querySelectorAll('.device__dots span');
+      if (slides.length < 2) return;
+
+      var index = 0;
+      var timer = 0;
+
+      function show(next) {
+        slides[index].removeAttribute('data-active');
+        if (dots[index]) dots[index].removeAttribute('data-active');
+        index = next % slides.length;
+        slides[index].setAttribute('data-active', '');
+        if (dots[index]) dots[index].setAttribute('data-active', '');
+      }
+
+      function start() {
+        if (timer) return;
+        timer = window.setInterval(function () {
+          show(index + 1);
+        }, 3200);
+      }
+
+      function stop() {
+        if (!timer) return;
+        window.clearInterval(timer);
+        timer = 0;
+      }
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(
+          function (entries) {
+            entries[0].isIntersecting ? start() : stop();
+          },
+          { threshold: 0.4 },
+        ).observe(root);
+      } else {
+        start();
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        document.visibilityState === 'visible' ? start() : stop();
+      });
+    }
+  }
+
   function init() {
     initHeaderHeight();
+    initSlideshows();
     initReveal();
     initProgress();
     initContactModal();
