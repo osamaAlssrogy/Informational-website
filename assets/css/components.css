@@ -1049,3 +1049,133 @@
   font-weight: 500;
   color: var(--text-secondary);
 }
+
+/* ============================================================
+   ١٨) الزر الثانوي: حضور أوضح
+   كان يذوب بجانب النداء الأساسي، فصار له إطار ذهبي خفيف وسهم
+   يتقدّم عند التمرير — يبقى أهدأ من الأساسي ولا يختفي.
+   ============================================================ */
+
+.btn--ghost {
+  border: 1px solid var(--stroke-raised);
+  border-radius: var(--radius-full);
+  padding-inline: var(--space-6);
+  background-color: rgba(217, 178, 106, 0.03);
+}
+
+.btn--ghost:hover {
+  border-color: var(--gold);
+  background-color: rgba(217, 178, 106, 0.09);
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   ١٩) بطاقات القيمة السريعة — جواب «لماذا أختارك» في ثوانٍ
+   ============================================================ */
+
+.quickvalue {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.quickvalue li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--stroke-hairline);
+  background-color: rgba(217, 178, 106, 0.03);
+}
+
+.quickvalue svg {
+  flex: none;
+  color: var(--gold);
+}
+
+.quickvalue strong {
+  display: block;
+  color: var(--text-primary);
+}
+
+.quickvalue span span {
+  color: var(--text-muted);
+  font-size: var(--type-micro);
+}
+
+@media (min-width: 768px) {
+  .quickvalue {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ============================================================
+   ٢٠) العنصر البصري في البطل
+   تركيب هندسي مبني من نجمة الهوية نفسها — يوازن الجهة الفارغة
+   بلا صورة شخص ولا لقطة منتج تُوهم بما لم يُبنَ.
+   ============================================================ */
+
+.hero__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.hero__art {
+  display: none;
+  place-items: center;
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.hero__art svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* الحلقات تدور ببطء شديد في اتجاهين متعاكسين: حركة تُحسّ ولا تُلاحَظ. */
+.art-ring-a {
+  transform-origin: 50% 50%;
+  animation: art-spin 46s linear infinite;
+}
+
+.art-ring-b {
+  transform-origin: 50% 50%;
+  animation: art-spin 64s linear infinite reverse;
+}
+
+.art-pulse {
+  transform-origin: 50% 50%;
+  animation: art-breathe 9s var(--ease-standard) infinite alternate;
+}
+
+@keyframes art-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes art-breathe {
+  from {
+    opacity: 0.35;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 0.75;
+    transform: scale(1.03);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__layout {
+    grid-template-columns: 1fr 0.85fr;
+    gap: var(--space-16);
+  }
+
+  .hero__art {
+    display: grid;
+  }
+}

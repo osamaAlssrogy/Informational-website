@@ -160,10 +160,11 @@
     <main id="main">
       <!-- ===================== البطل ===================== -->
       <section class="hero container" id="hero" aria-labelledby="heroName">
+        <div class="hero__layout">
         <div class="hero__inner">
           <p class="hero__badge" data-enter style="--reveal-delay: 0ms">
             <span class="hero__pulse" aria-hidden="true"></span>
-            متاح لمشروع جديد
+            متاح لاستقبال مشاريع جديدة
           </p>
 
           <!-- التشكيل مكتوب في المصدر ولا يُولَّد آليًا.
@@ -184,8 +185,7 @@
           </p>
 
           <p class="hero__tagline measure" data-enter style="--reveal-delay: 280ms">
-            مواقع ومتاجر إلكترونية، وتطبيقات جوال، وبوتات تيليجرام، وربط الأنظمة —
-            أتولّى المشروع كاملًا من الفكرة إلى الإطلاق والدعم بعده.
+            أتولّى المشروع كاملًا — من الفكرة إلى الإطلاق والدعم بعده.
           </p>
 
           <div data-enter style="--reveal-delay: 360ms">
@@ -208,9 +208,67 @@
           </div>
         </div>
 
+        <div class="hero__art" aria-hidden="true">
+          <svg viewBox="0 0 400 400" fill="none">
+            <defs>
+              <radialGradient id="artGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#d9b26a" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#d9b26a" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <circle cx="200" cy="200" r="180" fill="url(#artGlow)" class="art-pulse" />
+
+            <g class="art-ring-a" stroke="#d9b26a" stroke-opacity="0.5" stroke-width="1">
+              <rect x="90" y="90" width="220" height="220" />
+              <rect x="90" y="90" width="220" height="220" transform="rotate(45 200 200)" />
+            </g>
+
+            <g class="art-ring-b" stroke="#3e8c72" stroke-opacity="0.55" stroke-width="1">
+              <rect x="128" y="128" width="144" height="144" />
+              <rect x="128" y="128" width="144" height="144" transform="rotate(45 200 200)" />
+            </g>
+
+            <circle cx="200" cy="200" r="96" stroke="#d9b26a" stroke-opacity="0.28" stroke-width="1" />
+            <circle cx="200" cy="200" r="58" stroke="#d9b26a" stroke-opacity="0.4" stroke-width="1" />
+
+            <g fill="#d9b26a" fill-opacity="0.75">
+              <circle cx="200" cy="104" r="3" />
+              <circle cx="296" cy="200" r="3" />
+              <circle cx="200" cy="296" r="3" />
+              <circle cx="104" cy="200" r="3" />
+            </g>
+
+            <g class="art-pulse" fill="#ecd9a8">
+              <circle cx="200" cy="200" r="5" />
+            </g>
+          </svg>
+        </div>
+        </div>
+
         <div class="hero__scroll" aria-hidden="true">
           <span>مرّر للأسفل<i></i></span>
         </div>
+      </section>
+
+      <!-- ===================== قيمة سريعة =====================
+           جواب سؤال «لماذا أختارك» في أول عشر ثوانٍ، قبل أي تفصيل. -->
+      <section class="section container" id="quickvalue" aria-labelledby="qvHeading" style="padding-block: 0">
+        <h2 class="sr-only" id="qvHeading">لماذا تتعامل معي</h2>
+        <ul class="quickvalue" data-reveal>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" /></svg>
+            <span><strong>تنفيذ على مراحل</strong><span>تستلم أول نسخة تعمل مبكّرًا</span></span>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V7l-8-4Z" /></svg>
+            <span><strong>اهتمام بالأمان</strong><span>ممارسات أمنية مطبَّقة من البداية</span></span>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 11a4 4 0 1 0-8 0M3 20a7 7 0 0 1 18 0" /></svg>
+            <span><strong>دعم بعد التسليم</strong><span>أبقى معك بعد الإطلاق</span></span>
+          </li>
+        </ul>
       </section>
 
       <!-- ===================== الأرقام ===================== -->

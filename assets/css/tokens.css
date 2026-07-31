@@ -76,7 +76,8 @@
   --font-mono: 'Inter', ui-monospace, monospace;
 
   /* ---------- السلّم الطباعي: مُسيَّل بـclamp فلا نقاط توقّف للطباعة ---------- */
-  --type-display: clamp(2.5rem, 1.2rem + 6vw, 6rem); /* الاسم */
+  /* خُفّض ١٥٪: الاسم كان يبتلع الشاشة الأولى ويزاحم رسالة القيمة تحته. */
+  --type-display: clamp(2.2rem, 1.05rem + 5vw, 5.1rem); /* الاسم */
   --type-h2: clamp(1.9rem, 1.2rem + 3.4vw, 3.5rem); /* عناوين الأقسام */
   --type-h3: clamp(1.3rem, 1.08rem + 1.1vw, 1.75rem);
   --type-lead: clamp(1.2rem, 1.02rem + 0.8vw, 1.55rem); /* رسالة القيمة */

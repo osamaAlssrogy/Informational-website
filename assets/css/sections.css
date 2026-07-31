@@ -70,8 +70,11 @@ main {
 }
 
 .hero__role {
+  /* كان يرث مقاس الصنف mono (١٣ بكسل) وهو صغير على العربية بعد أن صار
+     السطر عربيًا لا مصطلحًا لاتينيًا. */
+  font-size: var(--type-caption);
+  letter-spacing: 0;
   color: var(--gold);
-  text-transform: uppercase;
 }
 
 /* رسالة القيمة — أبرز نص بعد الاسم، فهي جواب سؤال الزائر الأول. */
