@@ -14,10 +14,10 @@ main {
 .hero {
   display: flex;
   align-items: center;
-  min-height: 100svh;
-  /* الحشوة العليا تُوازن الرأس المثبَّت وحده؛ ما زاد عنها كان يدفع
-     المحتوى إلى أسفل الشاشة ويترك فراغًا أعلاها. */
-  padding-block: calc(var(--header-h) + var(--space-12)) var(--space-16);
+  /* الرأس والشريط العلوي يشغلان مكانهما في المجرى فوق البطل، فيُطرح
+     ارتفاعهما بدل أن يُضاف حشوةً — وإلا امتدّ البطل خلف الشاشة الأولى. */
+  min-height: calc(100svh - var(--top-stack, 120px));
+  padding-block: var(--space-16);
 }
 
 .hero__inner {

@@ -295,18 +295,30 @@
   function initHeaderHeight() {
     var header = document.querySelector('.site-top');
     if (!header) return;
+    var topbar = document.querySelector('.topbar');
+    var root = document.documentElement;
     var frame = 0;
     function measure() {
       frame = 0;
+      /* ‏--header-h: الرأس اللاصق وحده — لحشوة القفز إلى الأقسام.
+         ‏--top-stack: هو والشريط العلوي معًا — يُطرح من ارتفاع البطل، فكلاهما
+         يشغل مكانه في مجرى الصفحة أعلى البطل، ولولا الطرح لتجاوز البطل
+         الشاشة الأولى بمقدار ارتفاعهما وترك تمريرًا ميتًا. */
       var h = Math.round(header.getBoundingClientRect().height);
-      document.documentElement.style.setProperty('--header-h', h + 'px');
+      var t = topbar ? Math.round(topbar.getBoundingClientRect().height) : 0;
+      root.style.setProperty('--header-h', h + 'px');
+      root.style.setProperty('--top-stack', h + t + 'px');
     }
     function schedule() {
       if (frame === 0) frame = window.requestAnimationFrame(measure);
     }
     measure();
     window.addEventListener('resize', schedule, { passive: true });
-    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(header);
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(schedule);
+      ro.observe(header);
+      if (topbar) ro.observe(topbar);
+    }
   }
 
   /* ---------- 11) عرض لقطات المشروع ----------

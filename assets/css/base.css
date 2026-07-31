@@ -12,7 +12,7 @@
 
 html {
   scroll-behavior: smooth;
-  /* شريط التنقّل ثابت — يمنع اختفاء العنوان تحته عند القفز لقسم. */
+  /* شريط التنقّل لاصق — يمنع اختفاء العنوان تحته عند القفز لقسم. */
   scroll-padding-top: calc(var(--header-h) + var(--space-4));
   -webkit-text-size-adjust: 100%;
 }
@@ -115,9 +115,16 @@ ol {
   outline: none;
 }
 
+/* قيم صريحة لا متغيّرات: كروم لا يحلّ custom properties داخل عناصر
+   التظليل، فكانت القاعدة تسقط ويظهر أزرق المتصفّح الافتراضي. */
 ::selection {
-  background-color: var(--gold);
-  color: var(--ink-abyss);
+  background-color: #d9b26a;
+  color: #030d0a;
+}
+
+::-moz-selection {
+  background-color: #d9b26a;
+  color: #030d0a;
 }
 
 /* ---------- أدوات مشتركة ---------- */
