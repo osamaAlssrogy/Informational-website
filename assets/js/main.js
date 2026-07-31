@@ -9,6 +9,22 @@
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  var MAIL_TO = 'ososamr14@gmail.com';
+  var MAIL_SUBJECT = 'مشروع جديد — من الموقع التعريفي';
+  // أسطر الرسالة تُبنى بالوصل لا بمحرف هروب، فتبقى مقروءة في المصدر.
+  var MAIL_BODY = ['السلام عليكم أسامة،', '', 'عندي مشروع أودّ مناقشته:', '', ''].join('\n');
+
+  function mailHref() {
+    return (
+      'mailto:' +
+      MAIL_TO +
+      '?subject=' +
+      encodeURIComponent(MAIL_SUBJECT) +
+      '&body=' +
+      encodeURIComponent(MAIL_BODY)
+    );
+  }
+
   /* ---------- ١) الكشف عند التمرير ----------
      مراقب تقاطع واحد مشترك لكل العناصر: أرخص من مراقب لكل عنصر،
      والكشف مرة واحدة فقط لأن التكرار عند كل تمرير مزعج. */
@@ -132,10 +148,7 @@
      يُبنى هنا لا في الوسم، لئلا يظهر الترميز المئوي في شفرة المصدر. */
   function initMail() {
     var link = document.getElementById('mailLink');
-    if (!link) return;
-    var subject = encodeURIComponent('مشروع جديد — من الموقع التعريفي');
-    var body = encodeURIComponent('السلام عليكم أسامة،\n\nعندي مشروع أودّ مناقشته:\n\n');
-    link.href = 'mailto:ososamr14@gmail.com?subject=' + subject + '&body=' + body;
+    if (link) link.href = mailHref();
   }
 
   /* ---------- ٦) سنة النشر ---------- */
@@ -144,8 +157,164 @@
     if (el) el.textContent = String(new Date().getFullYear());
   }
 
+
+  /* ---------- 7) شريط تقدّم القراءة ----------
+     تحديث بـtransform وحده (لا width) فلا يُجبر المتصفّح على إعادة التخطيط. */
+  function initProgress() {
+    var bar = document.getElementById('progressBar');
+    if (!bar) return;
+    var frame = 0;
+    function read() {
+      frame = 0;
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    }
+    function onScroll() {
+      if (frame === 0) frame = window.requestAnimationFrame(read);
+    }
+    read();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+  }
+
+  /* ---------- 8) نافذة التواصل ----------
+     تُفتح من نداء العمل. الروابط داخلها حقيقية وتعمل بلا جافاسكربت،
+     فتعطّل السكربت يُبقي النداء ينتقل إلى قسم التواصل كما كان. */
+  function initContactModal() {
+    var modal = document.getElementById('contactModal');
+    if (!modal) return;
+    var panel = modal.querySelector('.modal__panel');
+    var opener = null;
+
+    function focusables() {
+      return panel.querySelectorAll('a[href], button:not([disabled])');
+    }
+
+    function open(trigger) {
+      opener = trigger || null;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      var first = focusables()[0];
+      if (first) first.focus();
+      document.addEventListener('keydown', onKey);
+    }
+
+    function close() {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKey);
+      if (opener) opener.focus();
+    }
+
+    // حبس التركيز داخل النافذة: الخروج منها بالمفاتيح يترك المستخدم تائهًا
+    // خلف طبقة معتمة لا يرى ما يركّز عليه.
+    function onKey(event) {
+      if (event.key === 'Escape') {
+        close();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      var items = focusables();
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    var openers = document.querySelectorAll('[data-open-contact]');
+    for (var i = 0; i < openers.length; i++) {
+      openers[i].addEventListener('click', function (event) {
+        event.preventDefault();
+        open(event.currentTarget);
+      });
+    }
+
+    var closers = modal.querySelectorAll('[data-close-contact]');
+    for (var j = 0; j < closers.length; j++) {
+      closers[j].addEventListener('click', close);
+    }
+
+    // موضوع بريد مُعبَّأ داخل النافذة أيضًا
+    var mail = document.getElementById('modalMail');
+    if (mail) {
+      mail.href = mailHref();
+    }
+  }
+
+  /* ---------- 9) عدّاد الأرقام ----------
+     يبدأ عند دخول الشريط نافذة العرض، وينتهي عند الرقم الحقيقي المكتوب
+     في الوسم — فالنص المُخدَّم صحيح حتى لو لم يعمل السكربت. */
+  function initCounters() {
+    var nodes = document.querySelectorAll('[data-count]');
+    if (!nodes.length) return;
+    if (!('IntersectionObserver' in window) || reduced.matches) return;
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (!entries[i].isIntersecting) continue;
+          run(entries[i].target);
+          observer.unobserve(entries[i].target);
+        }
+      },
+      { threshold: 0.6 },
+    );
+
+    function run(el) {
+      var target = parseInt(el.getAttribute('data-count'), 10);
+      if (isNaN(target)) return;
+      var duration = 900;
+      var start = 0;
+      function step(now) {
+        if (!start) start = now;
+        var t = Math.min(1, (now - start) / duration);
+        // تباطؤ في النهاية (ease-out) فيستقرّ الرقم بهدوء لا بقفزة
+        var eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = String(Math.round(target * eased));
+        if (t < 1) window.requestAnimationFrame(step);
+        else el.textContent = String(target);
+      }
+      window.requestAnimationFrame(step);
+    }
+
+    for (var i = 0; i < nodes.length; i++) observer.observe(nodes[i]);
+  }
+
+  /* ---------- 10) ارتفاع الرأس المثبَّت ----------
+     الشريط العلوي يلتفّ إلى سطرين أو ثلاثة على الشاشات الضيّقة، فارتفاع
+     الرأس متغيّر. قياسه هنا وكتابته في وحدة تصميم يمنع أن يختبئ أول سطر
+     من البطل — أو أول سطر من قسم يُقفز إليه — تحت الرأس. */
+  function initHeaderHeight() {
+    var header = document.querySelector('.site-top');
+    if (!header) return;
+    var frame = 0;
+    function measure() {
+      frame = 0;
+      var h = Math.round(header.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--header-h', h + 'px');
+    }
+    function schedule() {
+      if (frame === 0) frame = window.requestAnimationFrame(measure);
+    }
+    measure();
+    window.addEventListener('resize', schedule, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(header);
+  }
+
   function init() {
+    initHeaderHeight();
     initReveal();
+    initProgress();
+    initContactModal();
+    initCounters();
     initNav();
     initMenu();
     initActiveSection();

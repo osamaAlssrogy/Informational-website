@@ -13,17 +13,19 @@
 html {
   scroll-behavior: smooth;
   /* شريط التنقّل ثابت — يمنع اختفاء العنوان تحته عند القفز لقسم. */
-  scroll-padding-top: var(--space-24);
+  scroll-padding-top: calc(var(--header-h) + var(--space-4));
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   background-color: var(--ink-base);
   color: var(--text-primary);
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-size: var(--type-body);
   line-height: var(--leading-body);
-  font-weight: 400;
+  /* ٥٠٠ لا ٤٠٠: الوزن المتوسط يُثبّت الحروف العربية على الخلفية الداكنة،
+     فالأوزان الرفيعة تتآكل بصريًا عكس ما يصحّ على الخلفيات الفاتحة. */
+  font-weight: 500;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   /* الطبقات الزخرفية تمتدّ خلف كل شيء؛ التمرير الأفقي ممنوع دائمًا. */
@@ -38,27 +40,21 @@ body {
   letter-spacing: 0 !important;
 }
 
-/* الكوفي للعناوين الكبيرة وحدها (الاسم وعناوين الأقسام): أشكاله الهندسية
-   تتقارب وتتزاحم كلما صغُر الحجم. العناوين الأصغر تنتقل إلى خط المتن
-   بوزن ٧٠٠ — وضوح القراءة يسبق التوقيع البصري. */
+/* خط واحد لكل شيء: الوحدة الطباعية أرقى من تعدّد العائلات.
+   التدرّج يأتي من الحجم والوزن لا من تبديل الخط. */
 h1,
 h2,
 h3,
 h4 {
+  font-family: var(--font-ui);
   font-weight: 700;
   line-height: var(--leading-heading);
   text-wrap: balance;
   color: var(--text-primary);
 }
 
-h1,
-h2 {
-  font-family: var(--font-kufi);
-}
-
 h3,
 h4 {
-  font-family: var(--font-body);
   line-height: 1.5;
 }
 
@@ -76,12 +72,9 @@ p {
   max-inline-size: var(--measure);
 }
 
-/* التوكيد يُحمل على الكوفي لا على وزن ثقيل من خط المتن:
-   خط المتن يُحمَّل بوزنَي ٤٠٠ و٥٠٠ فقط، وطلب ٧٠٠ منه يُنتج عريضًا
-   مُصنَّعًا يُفسد شكل الحروف العربية. */
 strong,
 b {
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-weight: 700;
   color: var(--text-primary);
 }

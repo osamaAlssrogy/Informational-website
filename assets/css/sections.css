@@ -15,9 +15,9 @@ main {
   display: flex;
   align-items: center;
   min-height: 100svh;
-  /* الحشوة العليا تُوازن ارتفاع شريط التنقّل الثابت (٧٢ بكسل) فقط؛
-     ما زاد عنها كان يدفع المحتوى إلى أسفل الشاشة ويترك فراغًا أعلاها. */
-  padding-block: var(--space-24) var(--space-16);
+  /* الحشوة العليا تُوازن الرأس المثبَّت وحده؛ ما زاد عنها كان يدفع
+     المحتوى إلى أسفل الشاشة ويترك فراغًا أعلاها. */
+  padding-block: calc(var(--header-h) + var(--space-12)) var(--space-16);
 }
 
 .hero__inner {
@@ -61,7 +61,7 @@ main {
 /* تدرّج ذهبي رقيق على الاسم — لمعة معدن لا لون صارخ.
    التدرّج على الكلمة لا على العنوان: كل كلمة تحمل حركة دخول بـtransform
    فتُرسم في طبقة تركيب مستقلة، وطبقة الابن لا تُظهر خلفية الأب المقصوصة
-   على النص — فيختفي الاسم تمامًا. التدرّج رأسي فيبقى متطابقًا عبر الكلمات. */
+   على النص فيختفي الاسم. التدرّج رأسي فيبقى متطابقًا عبر الكلمات. */
 .hero__name .word {
   background-image: linear-gradient(180deg, var(--text-primary) 42%, var(--gold-bright) 118%);
   -webkit-background-clip: text;
@@ -77,8 +77,7 @@ main {
 /* رسالة القيمة — أبرز نص بعد الاسم، فهي جواب سؤال الزائر الأول. */
 .hero__value {
   max-inline-size: 36ch;
-  /* رسالة القيمة نص لا عنوان: Tajawal ٧٠٠ يقرؤها بلا تزاحم. */
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-weight: 700;
   font-size: var(--type-lead);
   line-height: 1.6;
@@ -175,7 +174,7 @@ main {
 
 .figures__value {
   order: 1;
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-weight: 500;
   font-size: var(--type-h2);
   line-height: 1.1;
@@ -189,7 +188,7 @@ main {
 
 .figures__label {
   order: 2;
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-weight: 700;
   font-size: var(--type-h3);
   color: var(--text-primary);
@@ -494,7 +493,7 @@ main {
 }
 
 .notfound__code {
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-weight: 500;
   font-size: var(--type-display);
   line-height: 1;

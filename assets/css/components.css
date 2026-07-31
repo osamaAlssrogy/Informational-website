@@ -136,7 +136,7 @@
 }
 
 .seal__name {
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-weight: 700;
   font-size: var(--type-body);
   color: var(--text-primary);
@@ -157,11 +157,16 @@
    ٣) شريط التنقّل
    ============================================================ */
 
-.nav {
+/* الشريط العلوي وشريط التنقّل في حاوية مثبَّتة واحدة.
+   تثبيت كلٍّ منهما على حدة كان يجعل التنقّل يعلو الشريط ويطمسه. */
+.site-top {
   position: fixed;
   inset-inline: 0;
   inset-block-start: 0;
   z-index: 30;
+}
+
+.nav {
   border-block-end: 1px solid transparent;
   background-color: rgba(6, 20, 15, 0.4);
   backdrop-filter: blur(10px) saturate(130%);
@@ -203,7 +208,7 @@
   display: inline-block;
   padding-block: var(--space-2);
   color: var(--text-secondary);
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-weight: 700;
   transition: color var(--dur-quick) var(--ease-standard);
 }
@@ -270,7 +275,7 @@
   display: flex;
   align-items: center;
   min-height: 52px;
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-weight: 700;
   color: var(--text-secondary);
   transition: color var(--dur-quick) var(--ease-standard);
@@ -298,8 +303,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-3);
-  /* Tajawal لا الكوفي: نص الأزرار صغير ويتزاحم في الكوفي. */
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-weight: 700;
   line-height: 1.2;
   border-radius: var(--radius-full);
@@ -540,16 +544,21 @@
 
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(22px);
+  /* تلاشٍ + صعود + تحجيم ضئيل + ضبابية خفيفة — بلا ارتداد ولا دوران.
+     الضبابية تجعل الظهور يُقرأ كدخول إلى البؤرة لا كقفزة موضع. */
+  transform: translateY(22px) scale(0.985);
+  filter: blur(6px);
   transition:
     opacity var(--dur-slow) var(--ease-entrance),
-    transform var(--dur-slow) var(--ease-entrance);
+    transform var(--dur-slow) var(--ease-entrance),
+    filter var(--dur-slow) var(--ease-entrance);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 .js [data-reveal='shown'] {
   opacity: 1;
   transform: none;
+  filter: none;
 }
 
 /* حركة دخول الشاشة الأولى — بـCSS خالصة وبلا انتظار جافاسكربت،
@@ -574,4 +583,285 @@
 .word {
   display: inline-block;
   animation: enter-rise var(--dur-slow) var(--ease-entrance) calc(var(--i) * 110ms) both;
+}
+
+/* ============================================================
+   ٩) الشريط العلوي — رسالة الهدف قبل كل شيء
+   ============================================================ */
+
+.topbar {
+  background-image: linear-gradient(
+    to left,
+    transparent,
+    rgba(217, 178, 106, 0.16),
+    transparent
+  );
+  border-block-end: 1px solid var(--stroke-hairline);
+  color: var(--text-secondary);
+  font-size: var(--type-caption);
+  text-align: center;
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding-block: var(--space-2);
+}
+
+.topbar strong {
+  color: var(--gold);
+}
+
+/* ============================================================
+   ١٠) شريط تقدّم القراءة
+   ============================================================ */
+
+.progress {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-start: 0;
+  z-index: 60;
+  height: 2px;
+  background-color: transparent;
+  pointer-events: none;
+}
+
+.progress__bar {
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: right center;
+  background-image: linear-gradient(to left, var(--gold-dim), var(--gold), var(--gold-bright));
+  /* لا انتقال زمني: الشريط يتبع التمرير مباشرةً، وأي تنعيم يجعله متأخّرًا. */
+}
+
+[dir='ltr'] .progress__bar {
+  transform-origin: left center;
+}
+
+/* ============================================================
+   ١١) نافذة التواصل — تقلّل خطوات الوصول
+   ============================================================ */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(3, 13, 10, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: fade-in var(--dur-base) var(--ease-standard) both;
+}
+
+.modal__panel {
+  position: relative;
+  width: min(460px, 100%);
+  padding: var(--space-8);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--stroke-raised);
+  background-color: var(--ink-overlay);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+  animation: modal-rise var(--dur-base) var(--ease-entrance) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.modal__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-block-end: var(--space-6);
+}
+
+.modal__title {
+  font-size: var(--type-h3);
+}
+
+.modal__sub {
+  color: var(--text-secondary);
+  font-size: var(--type-caption);
+}
+
+.modal__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* خيار تواصل: صفّ كامل قابل للنقر — أسهل من زر صغير على الجوال. */
+.channel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 60px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--stroke-hairline);
+  background-color: rgba(217, 178, 106, 0.04);
+  transition:
+    transform var(--dur-quick) var(--ease-standard),
+    border-color var(--dur-quick) var(--ease-standard),
+    background-color var(--dur-quick) var(--ease-standard);
+}
+
+.channel:hover {
+  transform: translateY(-2px);
+  border-color: var(--stroke-active);
+  background-color: rgba(217, 178, 106, 0.09);
+}
+
+.channel--primary {
+  border-color: var(--stroke-raised);
+  background-color: rgba(217, 178, 106, 0.1);
+}
+
+.channel__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(217, 178, 106, 0.12);
+  color: var(--gold);
+}
+
+.channel__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.channel__label {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.channel__note {
+  color: var(--text-muted);
+  font-size: var(--type-micro);
+}
+
+.modal__close {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline-end: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  transition: color var(--dur-quick) var(--ease-standard);
+}
+
+.modal__close:hover {
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   ١٢) زر واتساب ثابت — على الجوال وحده
+   ============================================================ */
+
+.wa-fab {
+  position: fixed;
+  inset-block-end: var(--space-4);
+  inset-inline-start: var(--space-4);
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background-image: linear-gradient(135deg, var(--gold-bright), var(--gold) 55%, var(--gold-dim));
+  color: var(--ink-abyss);
+  box-shadow: 0 10px 26px -10px rgba(217, 178, 106, 0.8);
+  transition: transform var(--dur-quick) var(--ease-standard);
+}
+
+.wa-fab:hover {
+  transform: scale(1.05);
+}
+
+@media (min-width: 1024px) {
+  .wa-fab {
+    display: none;
+  }
+}
+
+/* ============================================================
+   ١٣) بطاقات الالتزامات
+   ============================================================ */
+
+.pledges {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.pledge {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--card-pad);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--stroke-hairline);
+  background-color: rgba(217, 178, 106, 0.03);
+}
+
+.pledge__icon {
+  color: var(--gold);
+}
+
+.pledge__title {
+  font-size: var(--type-body-lg);
+}
+
+.pledge__text {
+  color: var(--text-secondary);
+  font-size: var(--type-caption);
+}
+
+@media (min-width: 640px) {
+  .pledges {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pledges {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
