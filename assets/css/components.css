@@ -865,3 +865,187 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* ============================================================
+   ١٤) الخدمات — ما يشتريه العميل لا ما أستعمله أنا
+   ============================================================ */
+
+.services {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.service {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--card-pad);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--stroke-hairline);
+  background:
+    linear-gradient(160deg, rgba(217, 178, 106, 0.05), rgba(217, 178, 106, 0.012)),
+    var(--ink-raised);
+  transition:
+    transform var(--dur-base) var(--ease-exit),
+    border-color var(--dur-base) var(--ease-exit);
+}
+
+.service:hover {
+  transform: translateY(-4px);
+  border-color: var(--stroke-raised);
+  transition-timing-function: var(--ease-entrance);
+}
+
+.service__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(217, 178, 106, 0.1);
+  color: var(--gold);
+}
+
+.service__title {
+  font-size: var(--type-h3);
+}
+
+.service__text {
+  color: var(--text-secondary);
+  font-size: var(--type-caption);
+}
+
+@media (min-width: 640px) {
+  .services {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .services {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+/* ============================================================
+   ١٥) خطوات العمل — تطمين قبل الالتزام
+   ============================================================ */
+
+.steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  counter-reset: step;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--card-pad);
+  padding-block-start: var(--space-12);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--stroke-hairline);
+  background-color: rgba(217, 178, 106, 0.025);
+  counter-increment: step;
+}
+
+/* الرقم يُولَّد من العدّاد لا يُكتب في الوسم: لو أُعيد ترتيب الخطوات
+   أو حُذفت واحدة تبقى الأرقام متسلسلة تلقائيًا. */
+.step::before {
+  content: counter(step);
+  position: absolute;
+  inset-block-start: var(--space-4);
+  inset-inline-start: var(--card-pad);
+  font-size: var(--type-h2);
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  background-image: linear-gradient(180deg, var(--gold-bright), rgba(168, 135, 74, 0.35));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.step__title {
+  font-size: var(--type-body-lg);
+}
+
+.step__text {
+  color: var(--text-secondary);
+  font-size: var(--type-caption);
+}
+
+@media (min-width: 640px) {
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .steps {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* ============================================================
+   ١٦) لماذا تختارني — قائمة تحقّق
+   ============================================================ */
+
+.why {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3) var(--space-8);
+}
+
+.why li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--stroke-hairline);
+  color: var(--text-secondary);
+}
+
+.why svg {
+  flex: none;
+  margin-block-start: 3px;
+  color: var(--gold);
+}
+
+.why strong {
+  display: block;
+  color: var(--text-primary);
+}
+
+@media (min-width: 768px) {
+  .why {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ============================================================
+   ١٧) سطر التقنيات داخل بطاقة المشروع
+   شارات صغيرة خافتة: التقنية تفصيل داخل المشروع لا عنوان الصفحة.
+   ============================================================ */
+
+.case__tech {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--type-micro);
+}
+
+.case__tech span {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.case__tech b {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
