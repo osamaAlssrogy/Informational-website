@@ -1,5 +1,9 @@
 # أدوات ولقطات مؤقّتة
 _shots/
 _chrome-profile*/
+
+# النسخ الاحتياطية التي تكتبها لوحة التحكّم قبل كل حفظ
+admin/backups/
+
 .DS_Store
 Thumbs.db

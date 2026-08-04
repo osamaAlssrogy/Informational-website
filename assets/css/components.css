@@ -222,8 +222,14 @@
   height: 1px;
   background-color: var(--gold);
   transform: scaleX(0);
-  transform-origin: right center;
+  /* ينمو من بداية السطر لا من نهايته: يمينًا في العربية ويسارًا في
+     الإنجليزية. transform-origin لا يفهم الاتجاه فيُصرَّح لكلٍّ حالته. */
+  transform-origin: left center;
   transition: transform var(--dur-base) var(--ease-standard);
+}
+
+[dir='rtl'] .nav__link::after {
+  transform-origin: right center;
 }
 
 .nav__link:hover,
@@ -241,6 +247,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  /* flex: none — الزرّ عنصر مرن داخل صفّ التنقّل، وبلا هذا ينكمش على
+     الشاشات الضيّقة (٣٢٠ بكسل) دون ٤٤ بكسل وهو حدّ هدف اللمس. */
+  flex: none;
   width: 46px;
   height: 46px;
   border-radius: var(--radius-md);
@@ -368,11 +377,17 @@
   transition: transform var(--dur-base) var(--ease-entrance);
 }
 
+/* السهم يشير إلى جهة القراءة: يسارًا في العربية بقلبه، ويمينًا في
+   الإنجليزية بحاله. وحركة التمرير تدفعه في اتجاهه لا في اتجاه ثابت. */
 [dir='rtl'] .btn__arrow {
   transform: scaleX(-1);
 }
 
 .btn:hover .btn__arrow {
+  transform: translateX(4px);
+}
+
+[dir='rtl'] .btn:hover .btn__arrow {
   transform: scaleX(-1) translateX(4px);
 }
 
@@ -634,8 +649,10 @@
   /* لا انتقال زمني: الشريط يتبع التمرير مباشرةً، وأي تنعيم يجعله متأخّرًا. */
 }
 
+/* ينمو من حيث تبدأ القراءة، ويتدرّج في اتجاه نموّه. */
 [dir='ltr'] .progress__bar {
   transform-origin: left center;
+  background-image: linear-gradient(to right, var(--gold-dim), var(--gold), var(--gold-bright));
 }
 
 /* ============================================================
@@ -1233,8 +1250,9 @@
   content: '';
   position: absolute;
   inset-block-start: 15px;
-  inset-inline-start: 50%;
-  transform: translateX(50%);
+  /* التوسيط بالإزاحة الحسابية لا بـtranslateX: الأخير لا يعرف الاتجاه
+     فيدفع الحزّ إلى جهة واحدة دائمًا، فينحرف في السياق اللاتيني. */
+  inset-inline-start: calc(50% - 26px);
   width: 52px;
   height: 4px;
   border-radius: var(--radius-full);
@@ -1431,15 +1449,12 @@
 
 /* الشهادة صورة بتفاصيل دقيقة: ثلاثة أعمدة على ٧٦٨ بكسل تعني ٢٣٠ بكسل
    لكل شهادة، وهو أضيق من أن يُقرأ اسم الجهة المُصدِرة. */
+/* auto-fit لا عدد ثابت: عدد الشهادات يتغيّر بالإضافة من لوحة التحكّم،
+   وعمود ثابت يترك بطاقة يتيمة في سطر وحدها كلّما لم يقبل العددُ القسمة.
+   الحدّ الأدنى ٢٦٠ بكسل — دونه لا يُقرأ اسم الجهة المُصدِرة على الصورة. */
 @media (min-width: 640px) {
   .certs {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .certs {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   }
 }
 
@@ -1612,4 +1627,140 @@
   color: var(--text-muted);
   font-size: var(--type-micro);
   line-height: 1.7;
+}
+
+/* ============================================================
+   ٢٦) مبدّل اللغة
+   ============================================================ */
+
+/* رابط لا زرّ: ينتقل إلى نسخة أخرى من الصفحة، فيعمل بلا جافاسكربت
+   ويُفتح في تبويب جديد بالنقر الأوسط كأي رابط. الحرفان لاتينيان دائمًا
+   في النسختين، فيُثبَّت اتجاههما ولا يُترك لسياق الصفحة. */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* ٤٤ بكسل: الحدّ الأدنى لهدف اللمس. */
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--stroke-hairline);
+  background-color: var(--ink-glass);
+  color: var(--text-secondary);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--type-caption);
+  letter-spacing: 0.04em;
+  transition:
+    color var(--dur-base) var(--ease-standard),
+    border-color var(--dur-base) var(--ease-standard),
+    background-color var(--dur-base) var(--ease-standard);
+}
+
+.lang-switch:hover,
+.lang-switch:focus-visible {
+  color: var(--gold);
+  border-color: var(--stroke-active);
+  background-color: var(--ink-overlay);
+}
+
+/* على الشاشات الضيّقة يُترك مكانه لزرّ التواصل وزرّ القائمة،
+   والرابط موجود داخل القائمة نفسها فلا يضيع. */
+@media (max-width: 640px) {
+  .lang-switch {
+    display: none;
+  }
+}
+
+/* ============================================================
+   ٢٧) الشرح اللاتيني بجانب اسم المشروع العربي (النسخة الإنجليزية)
+   ============================================================ */
+
+/* أسماء المشاريع تبقى بالعربية كما هي، ويُوضع بجانبها شرح إنجليزي
+   موجز بوزن أخفّ فلا ينافس الاسم نفسه. */
+.case__gloss {
+  font-weight: 500;
+  font-size: 0.72em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* مصطلح تقني داخل نص جارٍ — في شرح أخطاء RTL تحديدًا. */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding-inline: 0.35em;
+  padding-block: 0.1em;
+  border-radius: var(--radius-sm);
+  background-color: var(--ink-glass);
+  color: var(--gold);
+}
+
+/* ============================================================
+   ٢٨) «لماذا تفشل المشاريع العربية» — النسخة الإنجليزية وحدها
+   ============================================================ */
+
+/* ثلاث بطاقات بفقرات طويلة، لا خمس خطوات بعناوين قصيرة — فلا يصلح
+   لها مكوّن الخطوات: شبكته خمسة أعمدة فتترك عمودين فارغين، ورقمه
+   مطلق الموضع فيصطدم بعنوان يلتفّ إلى سطرين. */
+.fails {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  counter-reset: fail;
+}
+
+.fail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--card-pad);
+  border-radius: var(--radius-tile);
+  border: 1px solid var(--stroke-hairline);
+  background-color: rgba(217, 178, 106, 0.025);
+  box-shadow: var(--shadow-tile);
+  counter-increment: fail;
+  transition:
+    transform var(--dur-base) var(--ease-exit),
+    border-color var(--dur-base) var(--ease-exit);
+}
+
+.fail:hover {
+  transform: translateY(var(--lift-tile));
+  border-color: var(--stroke-raised);
+  transition-timing-function: var(--ease-entrance);
+}
+
+/* الرقم في مجرى العنوان لا فوقه: يسبق العنوان في سطره فلا يتداخل معه
+   مهما طال، ويبقى العدّاد تلقائيًا فلا يُكتب رقم في الوسم. */
+.fail__title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-size: var(--type-body-lg);
+}
+
+.fail__title::before {
+  content: counter(fail);
+  flex: none;
+  font-size: var(--type-h3);
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  background-image: linear-gradient(180deg, var(--gold-bright), rgba(168, 135, 74, 0.45));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.fail__text {
+  color: var(--text-secondary);
+  font-size: var(--type-caption);
+}
+
+@media (min-width: 768px) {
+  .fails {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
 }

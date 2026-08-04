@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>لوحة التحكّم — إضافة الشهادات والمشاريع</title>
+    <!-- أداة محلّية لا صفحة موقع: لا تُفهرس ولا تُتبع. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="../assets/img/seal.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+
+  <body>
+    <div class="bar">
+      <div class="bar__title">
+        <span class="dot" id="dot" data-on="false"></span>
+        <h1>لوحة التحكّم</h1>
+      </div>
+      <span class="status" id="status">غير متّصلة بمجلّد الموقع</span>
+      <span class="bar__spacer"></span>
+      <button class="btn" type="button" id="connect">اختر مجلّد الموقع</button>
+      <button class="btn btn--gold" type="button" id="save" disabled>حفظ إلى الملفّات</button>
+    </div>
+
+    <div class="wrap">
+      <!-- ============ قبل الاتصال ============ -->
+      <section class="panel" id="gate">
+        <h2>ابدأ من هنا</h2>
+        <p class="hint">
+          هذه الأداة تكتب مباشرةً في ملفّي <code>index.html</code> و<code>en/index.html</code>،
+          فتحتاج إذنك بالكتابة في مجلّد الموقع مرّة واحدة في كل جلسة.
+        </p>
+        <ol style="padding-inline-start: 22px; color: var(--text-2)">
+          <li>اضغط <b>اختر مجلّد الموقع</b> أعلاه.</li>
+          <li>اختر مجلّد المشروع نفسه (الذي يحوي <code>index.html</code>).</li>
+          <li>وافق على طلب <b>تعديل الملفّات</b>.</li>
+        </ol>
+        <p class="hint" style="margin-block-start: 14px">
+          <b>ملاحظتان:</b> الأداة تعمل في كروم أو إيدج فقط (واجهة الوصول إلى الملفّات غير
+          متوفّرة في فايرفوكس وسفاري)، ولا تعمل بفتح الملفّ مباشرةً — لا بدّ من تشغيل
+          الخادم المحلّي: <code>python -m http.server 5601</code> ثم فتح
+          <code>localhost:5601/admin/</code>.
+        </p>
+        <p class="msg msg--bad" id="unsupported" hidden>
+          هذا المتصفّح لا يدعم الكتابة في الملفّات. افتح اللوحة في كروم أو إيدج.
+        </p>
+      </section>
+
+      <!-- ============ بعد الاتصال ============ -->
+      <main id="app" hidden>
+        <div id="messages"></div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab" type="button" role="tab" id="tabCerts" aria-selected="true" aria-controls="paneCerts">الشهادات</button>
+          <button class="tab" type="button" role="tab" id="tabCases" aria-selected="false" aria-controls="paneCases">المشاريع</button>
+        </div>
+
+        <!-- ---------- الشهادات ---------- -->
+        <section id="paneCerts" role="tabpanel" aria-labelledby="tabCerts">
+          <div class="panel">
+            <h2>الشهادات الحالية</h2>
+            <p class="hint">الترتيب هنا هو الترتيب في الصفحة. التغيير لا يُكتب حتى تضغط «حفظ إلى الملفّات».</p>
+            <ul class="items" id="certList"></ul>
+          </div>
+
+          <form class="panel" id="certForm">
+            <h2 id="certFormTitle">إضافة شهادة</h2>
+            <p class="hint">
+              الصورة: اسحبها إلى المربّع، أو اضغطه لاختيارها، أو التقط لقطة شاشة
+              بـ<b>Win + Shift + S</b> ثم الصقها بـ<b>Ctrl + V</b> في أي مكان من الصفحة.
+            </p>
+
+            <div class="grid2">
+              <div>
+                <div class="drop" id="certDrop" tabindex="0" role="button" aria-label="اختر صورة الشهادة">
+                  <span id="certDropText">اسحب الصورة هنا أو اضغط للاختيار</span>
+                  <img id="certPreview" alt="" hidden />
+                  <span class="drop__meta" id="certMeta"></span>
+                </div>
+                <input type="file" id="certFile" accept="image/*" class="sr-only" />
+
+                <div class="field" style="margin-block-start: 14px">
+                  <label for="certSlug">اسم ملفّ الصورة</label>
+                  <input type="text" id="certSlug" dir="ltr" placeholder="satr-uxui" />
+                  <small>حروف لاتينية وأرقام وشرطات فقط. يُولَّد تلقائيًا من العنوان الإنجليزي.</small>
+                </div>
+              </div>
+
+              <div>
+                <fieldset>
+                  <legend>العربية</legend>
+                  <div class="field">
+                    <label for="ar_issuer">الجهة المانحة</label>
+                    <input type="text" id="ar_issuer" placeholder="سطر — أكاديمية طويق" />
+                  </div>
+                  <div class="field">
+                    <label for="ar_org">تعريف الجهة</label>
+                    <input type="text" id="ar_org" placeholder="منصّة التعليم الإلكتروني التابعة لأكاديمية طويق." />
+                  </div>
+                  <div class="field">
+                    <label for="ar_title">اسم الشهادة</label>
+                    <input type="text" id="ar_title" placeholder="UX/UI" />
+                  </div>
+                  <div class="field">
+                    <label for="ar_note">وصف مختصر</label>
+                    <textarea id="ar_note" placeholder="أساسيات تصميم تجربة المستخدم. المستوى: مبتدئ — ساعتان."></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="ar_alt">النص البديل للصورة</label>
+                    <textarea id="ar_alt" placeholder="شهادة إتمام دورة… باسم أسامة السَّروجي."></textarea>
+                    <small>يصف ما في الصورة لمن لا يراها. لا يُترك فارغًا.</small>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+
+            <fieldset style="margin-block-start: 16px">
+              <legend>الإنجليزية</legend>
+              <div class="grid2">
+                <div>
+                  <div class="field">
+                    <label for="en_issuer">Issuer</label>
+                    <input type="text" id="en_issuer" dir="ltr" placeholder="Satr — Tuwaiq Academy" />
+                  </div>
+                  <div class="field">
+                    <label for="en_org">About the issuer</label>
+                    <input type="text" id="en_org" dir="ltr" placeholder="The e-learning platform of Tuwaiq Academy." />
+                  </div>
+                  <div class="field">
+                    <label for="en_title">Certificate title</label>
+                    <input type="text" id="en_title" dir="ltr" placeholder="UX/UI" />
+                  </div>
+                </div>
+                <div>
+                  <div class="field">
+                    <label for="en_note">Short note</label>
+                    <textarea id="en_note" dir="ltr" placeholder="Fundamentals of UX and interface design. Level: beginner — two hours."></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="en_alt">Image alt text</label>
+                    <textarea id="en_alt" dir="ltr" placeholder="Certificate of completion for… issued to Osama Alsarouji."></textarea>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="row" style="margin-block-start: 16px">
+              <button class="btn btn--gold" type="submit" id="certSubmit">أضِف الشهادة</button>
+              <button class="btn" type="button" id="certReset">تفريغ النموذج</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ---------- المشاريع ---------- -->
+        <section id="paneCases" role="tabpanel" aria-labelledby="tabCases" hidden>
+          <div class="panel">
+            <h2>المشاريع الحالية</h2>
+            <p class="hint">الترتيب هنا هو الترتيب في الصفحة.</p>
+            <ul class="items" id="caseList"></ul>
+          </div>
+
+          <form class="panel" id="caseForm">
+            <h2 id="caseFormTitle">إضافة مشروع</h2>
+            <p class="hint">
+              اسم المشروع يبقى بالعربية في النسختين، ويُوضع بجانبه في الصفحة الإنجليزية
+              شرحٌ إنجليزي مختصر.
+            </p>
+
+            <div class="grid2">
+              <div class="field">
+                <label for="caseVisual">شكل اللوحة</label>
+                <select id="caseVisual">
+                  <option value="glyph">زخرفة هندسية (بلا لقطات)</option>
+                  <option value="device">لقطات هاتف (من ١ إلى ٣)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="caseTint">لون اللوحة</label>
+                <select id="caseTint">
+                  <option value="gold">ذهبي</option>
+                  <option value="jade">زمرّدي</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="caseShotsWrap" hidden>
+              <div class="drop" id="caseDrop" tabindex="0" role="button" aria-label="اختر لقطات الهاتف">
+                <span id="caseDropText">اسحب لقطات الهاتف هنا (٣ كحدّ أقصى) أو اضغط للاختيار</span>
+                <span class="drop__meta" id="caseMeta"></span>
+              </div>
+              <input type="file" id="caseFiles" accept="image/*" multiple class="sr-only" />
+              <ul class="items" id="caseShots" style="margin-block-start: 12px"></ul>
+            </div>
+
+            <div class="grid2" style="margin-block-start: 16px">
+              <fieldset>
+                <legend>العربية</legend>
+                <div class="field">
+                  <label for="c_ar_kicker">التصنيف</label>
+                  <input type="text" id="c_ar_kicker" placeholder="نظام حجوزات وبوت تيليجرام" />
+                </div>
+                <div class="field">
+                  <label for="c_name">اسم المشروع (يظهر في النسختين)</label>
+                  <input type="text" id="c_name" placeholder="مساعد الحجوزات" />
+                </div>
+                <div class="field">
+                  <label for="c_ar_summary">نبذة</label>
+                  <textarea id="c_ar_summary"></textarea>
+                </div>
+                <div class="field">
+                  <label for="c_ar_problem">المشكلة</label>
+                  <textarea id="c_ar_problem"></textarea>
+                </div>
+                <div class="field">
+                  <label for="c_ar_solution">الحل</label>
+                  <textarea id="c_ar_solution"></textarea>
+                </div>
+                <div class="field">
+                  <label for="c_ar_result">النتيجة</label>
+                  <textarea id="c_ar_result"></textarea>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>الإنجليزية</legend>
+                <div class="field">
+                  <label for="c_en_kicker">Category</label>
+                  <input type="text" id="c_en_kicker" dir="ltr" placeholder="Booking system & Telegram bot" />
+                </div>
+                <div class="field">
+                  <label for="c_gloss">English gloss (بجانب الاسم العربي)</label>
+                  <input type="text" id="c_gloss" dir="ltr" placeholder="Booking Assistant" />
+                </div>
+                <div class="field">
+                  <label for="c_en_summary">Summary</label>
+                  <textarea id="c_en_summary" dir="ltr"></textarea>
+                </div>
+                <div class="field">
+                  <label for="c_en_problem">Problem</label>
+                  <textarea id="c_en_problem" dir="ltr"></textarea>
+                </div>
+                <div class="field">
+                  <label for="c_en_solution">Solution</label>
+                  <textarea id="c_en_solution" dir="ltr"></textarea>
+                </div>
+                <div class="field">
+                  <label for="c_en_result">Result</label>
+                  <textarea id="c_en_result" dir="ltr"></textarea>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="grid2" style="margin-block-start: 14px">
+              <div class="field">
+                <label for="c_tech">بُني بـ (العربية)</label>
+                <input type="text" id="c_tech" dir="ltr" placeholder="React · Capacitor · تشفير على الجهاز" />
+              </div>
+              <div class="field">
+                <label for="c_tech_en">Built with (English)</label>
+                <input type="text" id="c_tech_en" dir="ltr" placeholder="React · Capacitor · on-device encryption" />
+                <small>اتركه فارغًا إن كان مطابقًا للعربي.</small>
+              </div>
+            </div>
+
+            <div class="row" style="margin-block-start: 8px">
+              <button class="btn btn--gold" type="submit" id="caseSubmit">أضِف المشروع</button>
+              <button class="btn" type="button" id="caseReset">تفريغ النموذج</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ---------- سجلّ العمليات ---------- -->
+        <section class="panel">
+          <h2>سجلّ العمليات</h2>
+          <p class="hint">كل قراءة وكتابة تُسجَّل هنا. راجعه إن لم تظهر نتيجة كما توقّعت.</p>
+          <div class="log" id="log">في انتظار الاتصال…</div>
+        </section>
+      </main>
+    </div>
+
+    <script src="panel.js"></script>
+  </body>
+</html>

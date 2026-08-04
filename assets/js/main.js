@@ -10,9 +10,14 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   var MAIL_TO = 'ososamr14@gmail.com';
-  var MAIL_SUBJECT = 'مشروع جديد — من الموقع التعريفي';
+
+  /* نصّ الرسالة بلغة الصفحة: النسختان تتقاسمان هذا الملف، والصفحة
+     الإنجليزية تُصرّح بنصّها في data-mail-* على <body>. */
+  var MAIL_SUBJECT = document.body.getAttribute('data-mail-subject') || 'مشروع جديد — من الموقع التعريفي';
   // أسطر الرسالة تُبنى بالوصل لا بمحرف هروب، فتبقى مقروءة في المصدر.
-  var MAIL_BODY = ['السلام عليكم أسامة،', '', 'عندي مشروع أودّ مناقشته:', '', ''].join('\n');
+  var MAIL_BODY =
+    document.body.getAttribute('data-mail-body') ||
+    ['السلام عليكم أسامة،', '', 'عندي مشروع أودّ مناقشته:', '', ''].join('\n');
 
   function mailHref() {
     return (
@@ -85,10 +90,16 @@
     var menu = document.getElementById('navMenu');
     if (!toggle || !menu) return;
 
+    /* النصّان يأتيان من الوسم لا من هنا: ملف جافاسكربت واحد يخدم النسختين
+       العربية والإنجليزية، وكلٌّ تُصرّح بنصّها. والقيمتان الافتراضيتان
+       عربيتان فتبقى النسخة الأصلية عاملة بلا سمة إضافية. */
+    var labelOpen = toggle.getAttribute('data-label-open') || 'فتح قائمة التنقّل';
+    var labelClose = toggle.getAttribute('data-label-close') || 'إغلاق قائمة التنقّل';
+
     function setOpen(open) {
       menu.hidden = !open;
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'إغلاق قائمة التنقّل' : 'فتح قائمة التنقّل');
+      toggle.setAttribute('aria-label', open ? labelClose : labelOpen);
     }
 
     toggle.addEventListener('click', function () {

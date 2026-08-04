@@ -12,6 +12,12 @@
     <meta name="color-scheme" content="dark" />
     <link rel="canonical" href="https://osama-alsarouji.example/" />
 
+    <!-- نسختان مستقلّتان، كلٌّ تشير إلى الأخرى. العربية هي x-default
+         لأنّها الأصل والجمهور الأول. -->
+    <link rel="alternate" hreflang="ar" href="https://osama-alsarouji.example/" />
+    <link rel="alternate" hreflang="en" href="https://osama-alsarouji.example/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://osama-alsarouji.example/" />
+
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ar_SA" />
     <meta property="og:title" content="أسامة بن عمرو السَّروجي — تطوير مواقع وتطبيقات ومتاجر إلكترونية" />
@@ -129,6 +135,10 @@
 
         <span class="nav__spacer"></span>
 
+        <!-- مبدّل اللغة: رابط حقيقي إلى النسخة المقابلة، يعمل بلا جافاسكربت.
+             hreflang يخبر المتصفّح والزاحف بلغة الوجهة قبل فتحها. -->
+        <a class="lang-switch" href="en/" hreflang="en" lang="en" dir="ltr" aria-label="English version">EN</a>
+
         <a class="btn btn--primary btn--sm" href="#contact" data-open-contact>تواصل</a>
 
         <button
@@ -153,6 +163,7 @@
           <li><a href="#certs">شهادات</a></li>
           <li><a href="#faq">أسئلة شائعة</a></li>
           <li><a href="#contact">تواصل</a></li>
+          <li><a href="en/" hreflang="en" lang="en" dir="ltr">English version</a></li>
         </ul>
       </div>
     </header>
@@ -351,6 +362,7 @@
           </p>
         </header>
 
+        <!-- cases:start — ما بين العلامتين تكتبه لوحة التحكّم. لا تحرّره يدويًا. -->
         <div class="cases">
           <article class="card card--edge card--lift" data-reveal>
             <div class="case">
@@ -492,6 +504,7 @@
             </div>
           </article>
         </div>
+        <!-- cases:end -->
 
         <p class="measure" style="margin-block-start: var(--space-8); color: var(--text-muted); font-size: var(--type-caption)">
           المشاريع مملوكة أو شخصية، ولا يُعرَض رابط خارجي ولا اسم عميل دون إذن.
@@ -543,10 +556,11 @@
           <span class="section__index mono" aria-hidden="true"><span class="ltr">05</span></span>
           <h2 id="certsHeading">شهادات معتمدة</h2>
           <p class="section__lead measure">
-            شهادات في الذكاء الاصطناعي وهندسة الأوامر — الأساس الذي أبني عليه خدمات الأتمتة والبوتات.
+            شهادات في الذكاء الاصطناعي وهندسة الأوامر وتصميم التجربة — الأساس الذي أبني عليه خدمات الأتمتة والبوتات والواجهات.
           </p>
         </header>
 
+        <!-- certs:start — ما بين العلامتين تكتبه لوحة التحكّم. لا تحرّره يدويًا. -->
         <div class="certs">
           <article class="cert" data-reveal style="--reveal-delay: 0ms">
             <picture>
@@ -589,7 +603,22 @@
               <p class="cert__note">قدرات نماذج الذكاء الاصطناعي وحدودها — ومتى لا يصلح استعمالها.</p>
             </div>
           </article>
+
+          <article class="cert" data-reveal style="--reveal-delay: 210ms">
+            <picture>
+              <source srcset="assets/img/certs/satr-uxui.avif" type="image/avif" />
+              <img class="cert__shot" src="assets/img/certs/satr-uxui.webp" alt="شهادة إتمام دورة UX/UI من منصّة سطر للتعليم الإلكتروني التابعة لأكاديمية طويق، باسم أسامة السَّروجي، بتاريخ ٣ أغسطس ٢٠٢٦."
+                   width="900" height="636" loading="lazy" decoding="async" />
+            </picture>
+            <div class="cert__body">
+              <span class="cert__issuer mono">سطر — أكاديمية طويق</span>
+              <p class="cert__org">منصّة التعليم الإلكتروني التابعة لأكاديمية طويق السعودية للتدريب التقني.</p>
+              <h3 class="cert__title"><span class="ltr">UX/UI</span></h3>
+              <p class="cert__note">أساسيات تصميم تجربة المستخدم والواجهات. المستوى: مبتدئ — ساعتان.</p>
+            </div>
+          </article>
         </div>
+        <!-- certs:end -->
       </section>
 
       <!-- ===================== الأسئلة الشائعة =====================

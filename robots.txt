@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# لوحة تحكّم محلّية لا صفحة موقع — لا قيمة لها في نتائج البحث.
+Disallow: /admin/
+
 Sitemap: https://osama-alsarouji.example/sitemap.xml
